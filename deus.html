@@ -1,0 +1,1706 @@
+<!DOCTYPE html>
+<html lang="ru" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#060b16">
+<meta name="description" content="КриптоПульс — LIVE-курсы топ-50 криптовалют и спреды между шестью биржами в реальном времени.">
+<title>КриптоПульс — LIVE топ-50 криптовалют · спреды бирж</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23060b16'/%3E%3Cpath d='M5 17h5l3-8 5 14 3-8h6' fill='none' stroke='%2300e59b' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg0:#04060d; --bg1:#070c18; --surface:#0c1424; --surface2:#101a30;
+  --line:rgba(140,165,220,.14); --line2:rgba(140,165,220,.24);
+  --txt:#eef2ff; --txt2:#9aa7c7; --txt3:#5d6a8a;
+  --up:#00e59b; --down:#ff3d67; --warn:#ffb020; --info:#4f9cff; --arb:#ff4dd8;
+  --disp:'Unbounded',system-ui,sans-serif; --body:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif; --mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+  --sy:0;
+}
+[lang="zh"]{--disp:'Unbounded','PingFang SC','Microsoft YaHei',sans-serif;--body:'Inter','PingFang SC','Microsoft YaHei',system-ui,sans-serif}
+[lang="hi"]{--disp:'Unbounded','Noto Sans Devanagari',system-ui,sans-serif;--body:'Inter','Noto Sans Devanagari',system-ui,sans-serif}
+[lang="bn"]{--disp:'Unbounded','Noto Sans Bengali',system-ui,sans-serif;--body:'Inter','Noto Sans Bengali',system-ui,sans-serif}
+[lang="ar"]{--disp:'Unbounded','Segoe UI',Tahoma,'Noto Sans Arabic',sans-serif;--body:'Inter','Segoe UI',Tahoma,'Noto Sans Arabic',sans-serif}
+[lang="ar"] *{letter-spacing:0!important}
+*{margin:0;padding:0;box-sizing:border-box;scrollbar-width:thin;scrollbar-color:#1e3a5c #070c18}
+::-webkit-scrollbar{width:10px;height:8px}
+::-webkit-scrollbar-track{background:#070c18}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,rgba(0,229,155,.45),rgba(79,156,255,.45));border-radius:8px;border:2px solid #070c18}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,rgba(0,229,155,.8),rgba(79,156,255,.8))}
+::selection{background:rgba(0,229,155,.3);color:#fff}
+html{scroll-behavior:smooth}
+body{background:var(--bg0);color:var(--txt);font-family:var(--body);font-size:14px;line-height:1.5;overflow-x:hidden;min-height:100vh}
+body.locked{overflow:hidden}
+button{font-family:inherit;color:inherit;background:none;border:none;cursor:pointer}
+input,select{font-family:inherit;color:var(--txt)}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--info);outline-offset:2px;border-radius:6px}
+.hide{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.up{color:var(--up)} .down{color:var(--down)}
+
+.bg-grid{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:linear-gradient(rgba(120,150,220,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(120,150,220,.045) 1px,transparent 1px);
+  background-size:56px 56px;mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 30%,transparent 100%)}
+.bg-glow{position:fixed;z-index:0;pointer-events:none;width:60vw;height:60vw;border-radius:50%;filter:blur(90px);opacity:.5}
+.bg-glow.g1{top:-22vw;left:-14vw;background:radial-gradient(circle,rgba(0,229,155,.16),transparent 65%);transform:translateY(calc(var(--sy)*-.05px))}
+.bg-glow.g2{top:-8vw;right:-20vw;background:radial-gradient(circle,rgba(79,156,255,.17),transparent 65%);transform:translateY(calc(var(--sy)*-.09px))}
+.bg-glow.g3{bottom:-30vw;left:22vw;background:radial-gradient(circle,rgba(255,77,216,.10),transparent 65%);transform:translateY(calc(var(--sy)*-.03px))}
+.bg-glow i{display:block;width:100%;height:100%;border-radius:50%;animation:drift 26s ease-in-out infinite alternate}
+.bg-glow.g2 i{animation-duration:34s;animation-delay:-8s}
+.bg-glow.g3 i{animation-duration:42s;animation-delay:-16s}
+@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(6vw,4vw) scale(1.15)}}
+.bg-grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.05;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E")}
+.page{position:relative;z-index:2}
+
+.nav{position:fixed;top:0;left:0;right:0;height:64px;z-index:50;display:flex;align-items:center;gap:22px;padding:0 22px;
+  background:rgba(6,10,20,.78);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);
+  border-bottom:1px solid var(--line);animation:navIn .6s cubic-bezier(.22,.9,.3,1) both}
+@keyframes navIn{from{transform:translateY(-100%)}to{transform:translateY(0)}}
+.brand{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.brand-mark{width:30px;height:30px;flex-shrink:0}
+.brand-name{font-family:var(--disp);font-weight:700;font-size:14px;letter-spacing:1.5px;white-space:nowrap}
+.brand-name b{color:var(--up);font-weight:900}
+.brand-tag{font-family:var(--mono);font-size:9px;letter-spacing:2px;color:var(--txt3);border:1px solid var(--line2);border-radius:5px;padding:2px 6px;text-transform:uppercase}
+.nav-links{display:flex;gap:4px;margin-inline-start:8px}
+.nl{position:relative;font-size:13px;font-weight:500;color:var(--txt2);padding:8px 12px;border-radius:8px;transition:color .2s;white-space:nowrap}
+.nl::after{content:'';position:absolute;inset-inline:12px;bottom:4px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--up),var(--info));transform:scaleX(0);transform-origin:left;transition:transform .25s}
+.nl:hover{color:var(--txt)}
+.nl.active{color:var(--txt)}
+.nl.active::after{transform:scaleX(1)}
+.nav-right{margin-inline-start:auto;display:flex;align-items:center;gap:10px}
+.mode{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:1.5px;padding:6px 12px;border-radius:20px;border:1px solid;white-space:nowrap}
+.mode-dot{width:8px;height:8px;border-radius:50%;position:relative;flex-shrink:0}
+.mode.m-live{color:var(--up);border-color:rgba(0,229,155,.4);background:rgba(0,229,155,.08)}
+.mode.m-live .mode-dot{background:var(--up)}
+.mode.m-live .mode-dot::after{content:'';position:absolute;inset:-4px;border-radius:50%;border:1.5px solid var(--up);animation:ping 1.6s ease-out infinite}
+@keyframes ping{from{transform:scale(.5);opacity:1}to{transform:scale(1.6);opacity:0}}
+.mode.m-demo{color:var(--warn);border-color:rgba(255,176,32,.4);background:rgba(255,176,32,.08)}
+.mode.m-demo .mode-dot{background:var(--warn)}
+.mode.m-connect{color:var(--info);border-color:rgba(79,156,255,.4);background:rgba(79,156,255,.08)}
+.mode.m-connect .mode-dot{background:var(--info);animation:blink 1s ease-in-out infinite}
+@keyframes blink{50%{opacity:.25}}
+.ibtn{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--txt2);transition:all .2s;flex-shrink:0}
+.ibtn:hover{color:var(--txt);border-color:var(--line2);transform:translateY(-1px);box-shadow:0 4px 18px rgba(0,229,155,.12)}
+.ibtn svg{width:17px;height:17px}
+.ibtn.on{color:var(--up);border-color:rgba(0,229,155,.4)}
+.ibtn.spin svg{animation:rot .65s linear}
+@keyframes rot{to{transform:rotate(360deg)}}
+
+.lang{position:relative;flex-shrink:0}
+.lang-btn{display:flex;align-items:center;gap:7px;height:36px;padding:0 11px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-family:var(--mono);font-size:12px;font-weight:700;color:var(--txt2);transition:all .2s}
+.lang-btn:hover{color:var(--txt);border-color:var(--line2);box-shadow:0 4px 18px rgba(79,156,255,.12)}
+.lang-btn .flag{font-size:15px;line-height:1}
+.lang-btn .chev{width:12px;height:12px;transition:transform .25s}
+.lang.open .lang-btn{color:var(--txt);border-color:rgba(79,156,255,.5)}
+.lang.open .lang-btn .chev{transform:rotate(180deg)}
+.lang-menu{position:absolute;top:calc(100% + 10px);inset-inline-end:0;width:246px;max-height:min(440px,72vh);overflow-y:auto;background:rgba(12,19,36,.98);border:1px solid var(--line2);border-radius:14px;padding:6px;box-shadow:0 24px 60px rgba(0,0,0,.55);opacity:0;transform:translateY(-8px) scale(.98);pointer-events:none;transition:all .22s cubic-bezier(.22,.9,.3,1);z-index:70;backdrop-filter:blur(14px)}
+.lang.open .lang-menu{opacity:1;transform:none;pointer-events:auto}
+.lang-head{font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--txt3);font-weight:700;padding:7px 10px 6px}
+.lang-item{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border-radius:9px;text-align:start;transition:background .15s}
+.lang-item:hover{background:rgba(79,156,255,.1)}
+.li-flag{font-size:17px;flex-shrink:0}
+.li-names{flex:1;min-width:0}
+.li-names b{display:block;font-size:13px;font-weight:600}
+.li-names small{display:block;font-size:10px;color:var(--txt3);font-family:var(--mono)}
+.li-check{width:15px;height:15px;color:var(--up);opacity:0;flex-shrink:0}
+.lang-item.on{background:linear-gradient(135deg,rgba(0,229,155,.12),rgba(79,156,255,.1))}
+.lang-item.on .li-check{opacity:1}
+.lang-item.on .li-names b{color:var(--up)}
+
+.tape{margin-top:64px;height:40px;overflow:hidden;position:relative;border-bottom:1px solid var(--line);background:rgba(9,14,28,.7);display:flex;align-items:center;direction:ltr}
+.tape-track{display:flex;width:max-content;animation:tape 90s linear infinite}
+.tape:hover .tape-track{animation-play-state:paused}
+@keyframes tape{to{transform:translateX(-50%)}}
+.tape-g{display:flex;gap:30px;padding-right:30px;align-items:center}
+.ti{display:inline-flex;gap:8px;align-items:baseline;font-family:var(--mono);font-size:12px;white-space:nowrap}
+.ti b{color:var(--txt2);font-weight:500}
+.ti .tp{color:var(--txt);font-weight:700}
+.ti .tc{font-size:11px}
+.tape-fade{position:absolute;top:0;bottom:0;width:70px;pointer-events:none;z-index:2}
+.tape-fade.l{left:0;background:linear-gradient(90deg,var(--bg0),transparent)}
+.tape-fade.r{right:0;background:linear-gradient(-90deg,var(--bg0),transparent)}
+
+.hero{position:relative;padding:52px 26px 70px;max-width:1560px;margin:0 auto}
+.hero-inner{display:grid;grid-template-columns:1.1fr 1fr;gap:44px;align-items:center}
+.eyebrow{display:flex;align-items:center;gap:9px;font-family:var(--mono);font-size:11px;letter-spacing:2.5px;color:var(--up);margin-bottom:18px;animation:fadeUp .7s .1s both}
+.live-dot{width:7px;height:7px;border-radius:50%;background:var(--up);position:relative;flex-shrink:0}
+.live-dot::after{content:'';position:absolute;inset:-4px;border-radius:50%;border:1.5px solid var(--up);animation:ping 1.6s ease-out infinite}
+.hero h1{font-family:var(--disp);font-weight:700;font-size:clamp(24px,3.2vw,40px);line-height:1.2;letter-spacing:-.5px;animation:fadeUp .7s .2s both}
+.grad{background:linear-gradient(92deg,var(--up) 5%,var(--info) 52%,var(--arb) 98%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.hero .sub{margin-top:16px;color:var(--txt2);font-size:15px;max-width:560px;animation:fadeUp .7s .3s both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;animation:fadeUp .7s .4s both}
+.stat{background:linear-gradient(160deg,#0e1729,#0a1120);border:1px solid var(--line);border-radius:14px;padding:14px 16px;position:relative;overflow:hidden}
+.stat::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(0,229,155,.5),transparent)}
+.stat-l{display:block;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--txt3);font-weight:600}
+.stat-v{display:block;font-family:var(--mono);font-weight:700;font-size:clamp(16px,1.5vw,21px);margin-top:5px;font-variant-numeric:tabular-nums}
+.stat-s{display:block;font-size:11px;color:var(--txt3);margin-top:3px}
+.stat.best{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:14px;text-align:start;cursor:pointer;border-color:rgba(255,77,216,.35);background:linear-gradient(135deg,rgba(255,77,216,.09),rgba(79,156,255,.07) 60%,rgba(0,229,155,.06));transition:transform .2s,box-shadow .2s}
+.stat.best::before{background:linear-gradient(90deg,transparent,rgba(255,77,216,.6),transparent)}
+.stat.best:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(255,77,216,.15)}
+.best-main{display:block;font-family:var(--mono);font-weight:700;font-size:15px;margin-top:5px}
+.best-sub{display:block;font-family:var(--mono);font-size:12px;color:var(--arb);margin-top:3px}
+.stat.best svg{width:26px;height:26px;color:var(--arb);flex-shrink:0;filter:drop-shadow(0 0 8px rgba(255,77,216,.6))}
+.pulseline{position:absolute;left:0;right:0;bottom:6px;width:100%;height:110px;pointer-events:none;opacity:.6}
+.pulseline .base{stroke:rgba(120,150,220,.12)}
+.pulseline .run{stroke-dasharray:110 1340;animation:pulse 5.5s linear infinite;filter:drop-shadow(0 0 6px rgba(0,229,155,.7))}
+@keyframes pulse{from{stroke-dashoffset:1450}to{stroke-dashoffset:0}}
+
+.layout{max-width:1560px;margin:0 auto;padding:0 26px 40px;display:grid;grid-template-columns:minmax(0,1fr) 372px;gap:20px;align-items:start}
+.side{display:flex;flex-direction:column;gap:20px;min-width:0}
+.panel{background:linear-gradient(180deg,rgba(13,20,38,.92),rgba(9,14,28,.94));border:1px solid var(--line);border-radius:18px;padding:18px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);min-width:0;scroll-margin-top:86px}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.22,.9,.3,1),transform .7s cubic-bezier(.22,.9,.3,1)}
+.reveal.in{opacity:1;transform:translateY(0)}
+.sec-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.sec-eyebrow{font-family:var(--mono);font-size:10px;letter-spacing:2.5px;font-weight:700}
+.e-green{color:var(--up)} .e-mag{color:var(--arb)} .e-blue{color:var(--info)} .e-amber{color:var(--warn)}
+.sec-title{font-family:var(--disp);font-weight:700;font-size:16px;letter-spacing:.3px}
+.sec-meta{margin-inline-start:auto;font-family:var(--mono);font-size:11px;color:var(--txt3);display:flex;align-items:center;gap:6px}
+.sec-meta svg{width:13px;height:13px}
+
+.toolbar{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin-bottom:12px}
+.search{display:flex;align-items:center;gap:8px;background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:7px 11px;transition:border-color .2s,box-shadow .2s}
+.search:focus-within{border-color:rgba(0,229,155,.5);box-shadow:0 0 0 3px rgba(0,229,155,.1)}
+.search svg{width:15px;height:15px;color:var(--txt3);flex-shrink:0}
+.search input{background:none;border:none;outline:none;font-size:13px;width:168px;color:var(--txt)}
+.search input::placeholder{color:var(--txt3)}
+.search .clr{color:var(--txt3);font-size:16px;line-height:1;padding:0 2px}
+.search .clr:hover{color:var(--down)}
+.chips{display:flex;gap:6px;overflow-x:auto;max-width:100%;padding-bottom:2px}
+.chip{font-size:12px;font-weight:600;color:var(--txt2);padding:7px 12px;border-radius:20px;border:1px solid var(--line);background:var(--surface);white-space:nowrap;transition:all .2s}
+.chip:hover{color:var(--txt);border-color:var(--line2)}
+.chip.on{color:var(--txt);border-color:rgba(0,229,155,.55);background:linear-gradient(135deg,rgba(0,229,155,.16),rgba(79,156,255,.16));box-shadow:0 0 14px rgba(0,229,155,.12)}
+.tb-right{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-inline-start:auto}
+.sel{display:flex;align-items:center;gap:7px;background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:5px 9px}
+.sel span{font-size:9px;letter-spacing:1px;text-transform:uppercase;color:var(--txt3);font-weight:700}
+.sel select{background:transparent;border:none;outline:none;font-family:var(--mono);font-size:12px;font-weight:500;cursor:pointer}
+.sel select option{background:var(--surface);color:var(--txt)}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{width:34px;height:32px;font-family:var(--mono);font-weight:700;font-size:13px;color:var(--txt3);background:var(--surface);transition:all .2s}
+.seg button.on{background:linear-gradient(135deg,var(--up),#2fd4ff);color:#04130c}
+.btn{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:600;padding:8px 13px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--txt2);transition:all .2s;white-space:nowrap}
+.btn:hover{color:var(--txt);border-color:var(--line2);transform:translateY(-1px)}
+.btn svg{width:14px;height:14px}
+.btn.warn-on{color:var(--warn);border-color:rgba(255,176,32,.5);background:rgba(255,176,32,.08)}
+.btn-primary{background:linear-gradient(135deg,var(--up),#2fd4ff);color:#04130c;border:none;font-weight:700}
+.btn-primary:hover{color:#04130c;box-shadow:0 6px 22px rgba(0,229,155,.3)}
+.ring{display:flex;align-items:center;gap:6px;padding:4px 8px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.ring svg{width:22px;height:22px;transform:rotate(-90deg)}
+.ring .rbg{stroke:rgba(140,165,220,.15)}
+.ring .rfg{stroke:url(#ringGrad);stroke-linecap:round;transition:stroke-dashoffset .25s linear}
+.ring span{font-family:var(--mono);font-size:11px;color:var(--txt2);min-width:30px;text-align:center}
+
+.banner{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border:1px solid rgba(255,176,32,.35);background:linear-gradient(90deg,rgba(255,176,32,.1),rgba(255,176,32,.03));border-radius:12px;padding:11px 14px;margin-bottom:12px;font-size:12.5px;color:#ffd58a}
+.banner svg{width:17px;height:17px;color:var(--warn);flex-shrink:0}
+.banner .btn{margin-inline-start:auto;flex-shrink:0}
+
+.tablewrap{border:1px solid var(--line);border-radius:14px;overflow:auto;max-height:72vh;background:rgba(7,11,22,.5);position:relative}
+table{width:100%;border-collapse:collapse;min-width:640px}
+thead th{position:sticky;top:0;z-index:3;background:rgba(11,17,32,.96);backdrop-filter:blur(8px);font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--txt3);font-weight:700;text-align:start;padding:11px 12px;border-bottom:1px solid var(--line2);white-space:nowrap;user-select:none}
+th.num,td.num{text-align:end}
+th.sortable{cursor:pointer;transition:color .2s}
+th.sortable:hover{color:var(--txt2)}
+th .s-ico{width:11px;height:11px;vertical-align:-1px;opacity:.35;margin-inline-start:3px;transition:transform .2s,opacity .2s}
+th.asc,th.desc{color:var(--up)}
+th.asc .s-ico,th.desc .s-ico{opacity:1}
+th.asc .s-ico{transform:rotate(180deg)}
+th small{display:block;font-size:9px;color:var(--txt3);letter-spacing:.5px;text-transform:none;font-weight:500}
+tbody tr{border-bottom:1px solid rgba(140,165,220,.07);cursor:pointer;transition:background .15s,box-shadow .15s;animation:rowIn .5s both}
+@keyframes rowIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+tbody tr:hover{background:rgba(79,156,255,.055);box-shadow:inset 2px 0 0 var(--up)}
+tbody td{padding:9px 12px;font-size:13px;vertical-align:middle;white-space:nowrap}
+td.c-rank{font-family:var(--mono);font-size:11px;color:var(--txt3);width:38px}
+.coin-cell{display:flex;align-items:center;gap:10px}
+.cicon{width:33px;height:33px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:12px;flex-shrink:0;border:1px solid}
+.cicon svg{width:18px;height:18px}
+.cicon.small{width:26px;height:26px;font-size:10px}
+.cicon.small svg{width:14px;height:14px}
+.cicon.big{width:44px;height:44px;font-size:16px}
+.cicon.big svg{width:24px;height:24px}
+.cname{display:block;font-weight:600;font-size:13px;line-height:1.25}
+.csym{display:block;font-family:var(--mono);font-size:10.5px;color:var(--txt3)}
+td.c-price{font-family:var(--mono);font-weight:700;font-size:13.5px;font-variant-numeric:tabular-nums;border-radius:6px}
+td.c-price.fu-a{animation:fuA .9s ease-out}td.c-price.fu-b{animation:fuB .9s ease-out}
+td.c-price.fd-a{animation:fdA .9s ease-out}td.c-price.fd-b{animation:fdB .9s ease-out}
+@keyframes fuA{from{background:rgba(0,229,155,.22)}to{background:transparent}}
+@keyframes fuB{from{background:rgba(0,229,155,.22)}to{background:transparent}}
+@keyframes fdA{from{background:rgba(255,61,103,.22)}to{background:transparent}}
+@keyframes fdB{from{background:rgba(255,61,103,.22)}to{background:transparent}}
+.pill{display:inline-block;font-family:var(--mono);font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:6px;font-variant-numeric:tabular-nums}
+.pill.up{background:rgba(0,229,155,.12);color:var(--up)}
+.pill.down{background:rgba(255,61,103,.12);color:var(--down)}
+td.c-spark{width:112px}
+.spark{width:100px;height:28px;display:block}
+td.c-vol,td.c-cap{font-family:var(--mono);font-size:12px;color:var(--txt2);font-variant-numeric:tabular-nums}
+.sp-cell{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.sp-val{font-family:var(--mono);font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}
+.sp-val.hot{color:var(--arb);text-shadow:0 0 12px rgba(255,77,216,.5)}
+.sp-bar{width:64px;height:4px;border-radius:3px;background:rgba(140,165,220,.12);overflow:hidden}
+.sp-bar i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,var(--info),var(--arb));transition:width .5s;box-shadow:0 0 8px rgba(255,77,216,.4)}
+.fav{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;color:var(--txt3);transition:color .2s}
+.fav svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8}
+.fav:hover{color:var(--warn)}
+.fav.on{color:var(--warn)}
+.fav.on svg{fill:var(--warn);stroke:var(--warn);filter:drop-shadow(0 0 6px rgba(255,176,32,.6))}
+.fav.pop svg{animation:pop .35s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{50%{transform:scale(1.4)}}
+.empty{padding:52px 20px;text-align:center;color:var(--txt3)}
+.empty svg{width:42px;height:42px;color:var(--info);opacity:.6;margin-bottom:12px}
+.empty p{font-size:14px;margin-bottom:16px}
+.table-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:10px;font-family:var(--mono);font-size:11px;color:var(--txt3)}
+.hint b{color:var(--info);font-weight:500}
+
+.arb-list{display:flex;flex-direction:column;gap:8px}
+.arb-card{display:flex;align-items:center;gap:11px;width:100%;text-align:start;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:linear-gradient(135deg,rgba(255,77,216,.05),rgba(13,20,38,.6));transition:all .2s;animation:cardIn .45s both}
+@keyframes cardIn{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:translateX(0)}}
+.arb-card:hover{border-color:rgba(255,77,216,.45);box-shadow:0 4px 20px rgba(255,77,216,.12)}
+.ac-mid{flex:1;min-width:0}
+.ac-sym{display:block;font-weight:700;font-size:13px}
+.ac-route{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--txt2);margin-top:2px;white-space:nowrap;overflow:hidden}
+.ac-route svg{width:11px;height:11px;color:var(--txt3);flex-shrink:0}
+[dir="rtl"] .ac-route svg{transform:scaleX(-1)}
+.ex-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;box-shadow:0 0 6px currentColor}
+.ac-right{text-align:end;flex-shrink:0}
+.ac-spread{display:block;font-family:var(--mono);font-weight:700;font-size:15px;color:var(--arb);font-variant-numeric:tabular-nums}
+.ac-net{display:block;font-family:var(--mono);font-size:10.5px;margin-top:2px;font-variant-numeric:tabular-nums}
+.fee-note{margin-top:11px;font-size:10.5px;color:var(--txt3);line-height:1.5}
+.arb-none{padding:18px 6px;font-size:12.5px;color:var(--txt3);text-align:center}
+
+.ex-list{display:flex;flex-direction:column;gap:7px}
+.exrow{display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:11px;border:1px solid var(--line);background:rgba(13,20,38,.5);transition:opacity .3s}
+.exrow.dim{opacity:.62}
+.ex-logo{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-family:var(--mono);font-weight:700;font-size:11px;flex-shrink:0;border:1px solid}
+.ex-nm{flex:1;min-width:0}
+.ex-nm b{display:block;font-size:12.5px}
+.ex-nm small{display:block;font-family:var(--mono);font-size:9.5px;color:var(--txt3)}
+.ex-pill{font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:1px;padding:3px 8px;border-radius:10px;flex-shrink:0}
+.ex-pill.p-live{color:var(--up);background:rgba(0,229,155,.12);border:1px solid rgba(0,229,155,.35)}
+.ex-pill.p-sim{color:var(--warn);background:rgba(255,176,32,.1);border:1px solid rgba(255,176,32,.3)}
+.ex-pill.p-wait{color:var(--info);background:rgba(79,156,255,.1);border:1px solid rgba(79,156,255,.3);animation:blink 1.2s infinite}
+.ex-metrics{text-align:end;flex-shrink:0}
+.ex-lat{display:block;font-family:var(--mono);font-size:11.5px;font-weight:700;font-variant-numeric:tabular-nums}
+.ex-cov{display:block;font-family:var(--mono);font-size:9.5px;color:var(--txt3)}
+.ex-ago{font-family:var(--mono);font-size:10px;color:var(--txt3);width:46px;text-align:end;flex-shrink:0}
+.ex-legend{margin-top:11px;font-size:10.5px;color:var(--txt3);line-height:1.55}
+.ex-legend b{color:var(--warn);font-weight:600}
+.ex-actions{margin-top:11px;display:flex;justify-content:flex-end}
+
+.feed-list{list-style:none;display:flex;flex-direction:column;gap:6px;max-height:330px;overflow-y:auto;padding-inline-end:4px}
+.fl{display:grid;grid-template-columns:58px 46px 1fr;gap:8px;align-items:baseline;font-size:11.5px;padding:7px 9px;border-radius:9px;background:rgba(13,20,38,.55);border-inline-start:2px solid var(--txt3);animation:flIn .4s both}
+@keyframes flIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+.fl-time{font-family:var(--mono);font-size:10px;color:var(--txt3)}
+.fl-tag{font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:.5px}
+.fl-txt{color:var(--txt2);line-height:1.4;word-break:break-word;white-space:normal}
+.fl.t-up{border-inline-start-color:var(--up)}.fl.t-up .fl-tag{color:var(--up)}
+.fl.t-down{border-inline-start-color:var(--down)}.fl.t-down .fl-tag{color:var(--down)}
+.fl.t-arb{border-inline-start-color:var(--arb)}.fl.t-arb .fl-tag{color:var(--arb)}
+.fl.t-info{border-inline-start-color:var(--info)}.fl.t-info .fl-tag{color:var(--info)}
+.fl.t-warn{border-inline-start-color:var(--warn)}.fl.t-warn .fl-tag{color:var(--warn)}
+
+.footer{border-top:1px solid var(--line);margin-top:14px;padding:30px 26px 40px;max-width:1560px;margin-left:auto;margin-right:auto;display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:28px;font-size:12px;color:var(--txt3);line-height:1.65}
+.footer h4{font-family:var(--disp);font-size:12px;color:var(--txt2);margin-bottom:8px;font-weight:700}
+
+.scrim{position:fixed;inset:0;z-index:80;background:rgba(3,6,14,.62);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .35s}
+.scrim.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;bottom:0;inset-inline-end:0;z-index:90;width:min(500px,100%);background:#0a101f;border-inline-start:1px solid var(--line2);box-shadow:-30px 0 80px rgba(0,0,0,.6);transform:translateX(103%);transition:transform .38s cubic-bezier(.22,.9,.3,1);display:flex;flex-direction:column}
+[dir="rtl"] .drawer{transform:translateX(-103%);box-shadow:30px 0 80px rgba(0,0,0,.6)}
+.drawer.open{transform:translateX(0)}
+.dr-head{display:flex;align-items:center;gap:12px;padding:15px 18px;border-bottom:1px solid var(--line);flex-shrink:0}
+.dr-title{min-width:0;flex:1}
+.dr-title b{display:block;font-size:15px;font-family:var(--disp);font-weight:700}
+.dr-title small{font-family:var(--mono);font-size:11px;color:var(--txt3)}
+.dr-rank{font-family:var(--mono);font-size:10px;font-weight:700;color:var(--info);border:1px solid rgba(79,156,255,.4);background:rgba(79,156,255,.1);padding:3px 8px;border-radius:10px;flex-shrink:0}
+.dr-body{overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:16px;flex:1}
+.dr-price-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.dr-price{font-family:var(--mono);font-weight:700;font-size:29px;font-variant-numeric:tabular-nums;padding:2px 8px;border-radius:8px;margin-inline-start:-8px}
+.dr-price.fu-a{animation:fuA .9s ease-out}.dr-price.fu-b{animation:fuB .9s ease-out}
+.dr-price.fd-a{animation:fdA .9s ease-out}.dr-price.fd-b{animation:fdB .9s ease-out}
+.dr-src{font-family:var(--mono);font-size:10.5px;color:var(--txt3)}
+.chart-box{background:var(--surface2);border:1px solid var(--line);border-radius:13px;padding:12px}
+.chart-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;gap:8px}
+.chart-head span{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--txt3);font-weight:700}
+.tf-seg{display:flex;gap:4px}
+.tf{font-family:var(--mono);font-size:11px;font-weight:700;padding:4px 10px;border-radius:8px;color:var(--txt3);border:1px solid transparent;transition:all .2s}
+.tf.on{color:var(--up);border-color:rgba(0,229,155,.4);background:rgba(0,229,155,.08)}
+#drChart{width:100%;height:225px;display:block;cursor:crosshair}
+.dr-spread{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;background:linear-gradient(135deg,rgba(255,77,216,.07),rgba(79,156,255,.05));border:1px solid rgba(255,77,216,.25);border-radius:13px;padding:13px 15px}
+.dr-spread-v{font-family:var(--mono);font-weight:700;font-size:24px;color:var(--arb);font-variant-numeric:tabular-nums}
+.dr-spread-s{font-family:var(--mono);font-size:11px;color:var(--txt2);line-height:1.5}
+.dr-sec-l{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--txt3);font-weight:700;margin-bottom:-6px}
+.dex-list{display:flex;flex-direction:column;gap:7px}
+.dex{display:grid;grid-template-columns:12px minmax(0,1fr) 60px 118px;gap:10px;align-items:center;padding:9px 11px;border-radius:11px;border:1px solid var(--line);background:rgba(13,20,38,.5)}
+.dex.none{opacity:.45}
+.dex-dot{width:9px;height:9px;border-radius:50%;box-shadow:0 0 7px currentColor}
+.dex-nm{min-width:0}
+.dex-nm b{display:block;font-size:12.5px}
+.dex-chips{display:flex;gap:4px;margin-top:3px;flex-wrap:wrap}
+.dex-chip{font-family:var(--mono);font-size:8.5px;font-weight:700;letter-spacing:.5px;padding:2px 6px;border-radius:8px;border:1px solid}
+.dex-chip.live{color:var(--up);border-color:rgba(0,229,155,.4)}
+.dex-chip.sim{color:var(--warn);border-color:rgba(255,176,32,.4)}
+.dex-chip.buy{color:#04130c;background:var(--up);border-color:var(--up)}
+.dex-chip.sell{color:#1a0414;background:var(--arb);border-color:var(--arb)}
+.dex-chip.none{color:var(--txt3);border-color:var(--line2)}
+.dex-bar{height:4px;border-radius:3px;background:rgba(140,165,220,.12);overflow:hidden}
+.dex-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--up),var(--arb));border-radius:3px;transition:width .5s}
+.dex-right{text-align:end}
+.dex-p{display:block;font-family:var(--mono);font-weight:700;font-size:12.5px;font-variant-numeric:tabular-nums}
+.dex-d{display:block;font-family:var(--mono);font-size:10px;color:var(--txt3);font-variant-numeric:tabular-nums}
+.profit{background:var(--surface2);border:1px solid var(--line);border-radius:13px;padding:14px}
+.profit-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:11px;flex-wrap:wrap}
+.profit-head label{font-size:11px;color:var(--txt2);display:flex;align-items:center;gap:8px}
+.profit-head input{width:110px;background:#0a1120;border:1px solid var(--line2);border-radius:8px;padding:6px 9px;font-family:var(--mono);font-size:13px;font-weight:700;text-align:end;outline:none}
+.profit-head input:focus{border-color:rgba(0,229,155,.5)}
+.p-row{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--txt2);padding:4px 0}
+.p-row b{font-family:var(--mono);font-weight:600;color:var(--txt);font-variant-numeric:tabular-nums}
+.p-row small{color:var(--txt3);font-size:10.5px}
+.p-net{border-top:1px dashed var(--line2);margin-top:8px;padding-top:10px;align-items:baseline}
+.p-net b{font-size:20px;font-weight:700}
+.p-note{font-size:10.5px;color:var(--txt3);margin-top:8px;line-height:1.5}
+
+.toasts{position:fixed;inset-inline-start:18px;bottom:18px;z-index:100;display:flex;flex-direction:column;gap:8px;max-width:min(340px,90vw)}
+.toast{display:flex;align-items:center;gap:10px;background:rgba(13,22,40,.96);border:1px solid var(--line2);border-inline-start:3px solid var(--info);border-radius:11px;padding:11px 14px;font-size:12.5px;box-shadow:0 10px 34px rgba(0,0,0,.5);animation:toastIn .35s cubic-bezier(.3,1.3,.5,1) both}
+.toast svg{width:16px;height:16px;flex-shrink:0;color:var(--info)}
+.toast.tt-ok{border-inline-start-color:var(--up)}.toast.tt-ok svg{color:var(--up)}
+.toast.tt-warn{border-inline-start-color:var(--warn)}.toast.tt-warn svg{color:var(--warn)}
+.toast.out{animation:toastOut .3s both}
+@keyframes toastIn{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:translateX(0)}}
+@keyframes toastOut{to{opacity:0;transform:translateX(-24px)}}
+[dir="rtl"] .toast{animation-name:toastInR}
+[dir="rtl"] .toast.out{animation-name:toastOutR}
+@keyframes toastInR{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:translateX(0)}}
+@keyframes toastOutR{to{opacity:0;transform:translateX(24px)}}
+
+[dir="rtl"] th.num,[dir="rtl"] td.num{direction:ltr;text-align:left}
+[dir="rtl"] .stat-v,[dir="rtl"] .best-main,[dir="rtl"] .best-sub,[dir="rtl"] .dr-price,[dir="rtl"] .dr-spread-v,[dir="rtl"] .dex-p,[dir="rtl"] .dex-d,[dir="rtl"] .ac-spread,[dir="rtl"] .ac-net,[dir="rtl"] .ex-lat,[dir="rtl"] .ex-ago,[dir="rtl"] .fl-time,[dir="rtl"] .ring span,[dir="rtl"] .p-row b,[dir="rtl"] .pill,[dir="rtl"] .sp-val,[dir="rtl"] .mode{direction:ltr;unicode-bidi:isolate}
+[dir="rtl"] .sp-cell{align-items:flex-start}
+[dir="rtl"] .fl{grid-template-columns:1fr 46px 58px}
+[dir="rtl"] .fl-time{order:3;text-align:end}
+[dir="rtl"] .fl-tag{order:2}
+[dir="rtl"] .fl-txt{order:1}
+
+@media (max-width:1500px){.c-cap{display:none}}
+@media (max-width:1360px){.c-vol{display:none}}
+@media (max-width:1120px){
+  .layout{grid-template-columns:1fr}
+  .side{display:grid;grid-template-columns:1fr 1fr;align-items:start}
+  #feed{grid-column:1/-1}
+  .hero-inner{grid-template-columns:1fr;gap:30px}
+}
+@media (max-width:900px){.brand-tag{display:none}.nav{gap:12px}}
+@media (max-width:860px){.nav-links{display:none}}
+@media (max-width:720px){
+  .side{grid-template-columns:1fr}
+  .c-spark{display:none}
+  .hero{padding:36px 16px 56px}
+  .layout{padding:0 14px 30px}
+  .nav{padding:0 14px}
+  .panel{padding:14px}
+  .search{flex:1}.search input{width:100%;min-width:0}
+  .tb-right{margin-inline-start:0}
+  .tablewrap{max-height:62vh}
+  table{min-width:430px}
+  .drawer{inset-inline:0;top:auto;height:92dvh;border:none;border-top:1px solid var(--line2);border-radius:20px 20px 0 0;transform:translateY(103%)}
+  [dir="rtl"] .drawer{transform:translateY(103%)}
+  .drawer.open,[dir="rtl"] .drawer.open{transform:translateY(0)}
+  #drChart{height:180px}
+  .footer{grid-template-columns:1fr;gap:18px}
+  .toasts{inset-inline-start:12px;bottom:12px}
+}
+@media (max-width:560px){
+  .c-rank{display:none}
+  .cname{display:none}
+  .csym{font-size:13px;color:var(--txt);font-weight:600}
+  tbody td{padding:8px 8px}
+  thead th{padding:10px 8px}
+  .sp-bar{width:44px}
+  .stats{gap:8px}
+  .stat{padding:11px 12px}
+  .brand-name{font-size:12px;letter-spacing:.5px}
+  .nav{gap:8px}
+  .lang-btn .lcode{display:none}
+  .mode{padding:6px 8px;letter-spacing:.5px}
+  #modeTxt{max-width:74px;overflow:hidden;text-overflow:ellipsis}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .tape-track{animation:none}
+  .tape{overflow-x:auto}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<svg style="display:none" aria-hidden="true">
+  <defs>
+    <linearGradient id="lgBrand" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00e59b"/><stop offset="1" stop-color="#4f9cff"/></linearGradient>
+    <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00e59b"/><stop offset="1" stop-color="#4f9cff"/></linearGradient>
+    <linearGradient id="pulseGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#00e59b"/><stop offset=".5" stop-color="#4f9cff"/><stop offset="1" stop-color="#ff4dd8"/></linearGradient>
+  </defs>
+  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.8l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3.1-5.8 3.1 1.1-6.5L2.6 9.6l6.5-.9z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4M21 3v6h-6"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 11l4 4 4-4M4 21h16"/></symbol>
+  <symbol id="i-vol" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M17 9l5 5M22 9l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></symbol>
+  <symbol id="i-activity" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></symbol>
+  <symbol id="i-wifi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 8.5a15 15 0 0 1 20 0M5.5 12a10 10 0 0 1 13 0M9 15.5a5 5 0 0 1 6 0"/><circle cx="12" cy="19" r="1.4" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3L2 20h20L12 3zM12 10v4M12 17.2v.3"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-sort" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9l4-4 4 4M8 15l4 4 4-4"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5M3 17l9 5 9-5"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></symbol>
+</svg>
+
+<div class="bg-grid"></div>
+<div class="bg-glow g1"><i></i></div>
+<div class="bg-glow g2"><i></i></div>
+<div class="bg-glow g3"><i></i></div>
+<div class="bg-grain"></div>
+
+<div class="page">
+<nav class="nav" aria-label="Main">
+  <a class="brand" href="#top">
+    <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><polygon points="16,2 28,9 28,23 16,30 4,23 4,9" fill="none" stroke="url(#lgBrand)" stroke-width="2"/><path d="M8 18h4l3-8 4 12 3-7h2" fill="none" stroke="#00e59b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span class="brand-name"><span data-i18n="brandA">КРИПТО</span><b data-i18n="brandB">ПУЛЬС</b></span>
+    <span class="brand-tag" data-i18n="terminal">terminal</span>
+  </a>
+  <div class="nav-links">
+    <a class="nl active" href="#market" data-i18n="navMarket">Рынок</a>
+    <a class="nl" href="#arbitrage" data-i18n="navArb">Арбитраж</a>
+    <a class="nl" href="#exchanges" data-i18n="navEx">Биржи</a>
+    <a class="nl" href="#feed" data-i18n="navFeed">Лента</a>
+  </div>
+  <div class="nav-right">
+    <div class="mode m-connect" id="modeBadge"><span class="mode-dot"></span><span id="modeTxt" aria-live="polite">СВЯЗЬ…</span></div>
+    <div class="lang" id="langWrap">
+      <button class="lang-btn" id="langBtn" aria-haspopup="listbox" aria-expanded="false" data-i18n-aria="langLabel" data-i18n-title="langLabel">
+        <span class="flag" id="langFlag">🇷🇺</span><span class="lcode" id="langCode">RU</span>
+        <svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg>
+      </button>
+      <div class="lang-menu" id="langMenu" role="listbox">
+        <div class="lang-head" data-i18n="langLabel">Язык интерфейса</div>
+      </div>
+    </div>
+    <button class="ibtn on" id="sndBtn" aria-pressed="true"><svg aria-hidden="true"><use id="sndIco" href="#i-vol"/></svg></button>
+  </div>
+</nav>
+
+<div class="tape" aria-hidden="true">
+  <div class="tape-track" id="tapeTrack"></div>
+  <div class="tape-fade l"></div><div class="tape-fade r"></div>
+</div>
+
+<header class="hero" id="top">
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <div class="eyebrow"><span class="live-dot"></span><span data-i18n="eyebrow">ТЕРМИНАЛ · ТОП-50 · 6 БИРЖ · LIVE</span></div>
+      <h1><span data-i18n="h1a">Рынок в реальном времени.</span><br><span class="grad" data-i18n="h1b">Курсы, спреды, арбитраж.</span></h1>
+      <p class="sub" data-i18n="sub">Живые котировки топ-50 монет с Binance, Bybit, OKX, Kraken, KuCoin и Gate.io. Разница курса между биржами пересчитывается каждый цикл — возможности видны сразу.</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><span class="stat-l" data-i18n="stCapL">Капитализация топ-50</span><span class="stat-v" id="stCap">—</span><span class="stat-s" data-i18n="stCapS">суммарно, live</span></div>
+      <div class="stat"><span class="stat-l" data-i18n="stVolL">Объём торгов 24ч</span><span class="stat-v" id="stVol">—</span><span class="stat-s" data-i18n="stVolS">по всем монетам</span></div>
+      <div class="stat"><span class="stat-l" data-i18n="stDomL">Доминация BTC</span><span class="stat-v" id="stDom">—</span><span class="stat-s" data-i18n="stDomS">в топ-50</span></div>
+      <div class="stat"><span class="stat-l" data-i18n="stSpreadL">Средний спред</span><span class="stat-v" id="stSpread">—</span><span class="stat-s" data-i18n="stSpreadS">между 6 биржами</span></div>
+      <button class="stat best" id="bestCard" data-i18n-title="bestTitle">
+        <span><span class="stat-l" data-i18n="bestL">Лучшая возможность сейчас</span><span class="best-main" id="stBest">—</span><span class="best-sub" id="stBestSub" data-i18n="searching">поиск…</span></span>
+        <svg aria-hidden="true"><use href="#i-zap"/></svg>
+      </button>
+    </div>
+  </div>
+  <svg class="pulseline" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
+    <path class="base" d="M0 60H300l30 0 20-42 25 78 20-52 15 16H620l20 0 20-32 25 62 20-32H1200" fill="none" stroke-width="1.5"/>
+    <path class="run" d="M0 60H300l30 0 20-42 25 78 20-52 15 16H620l20 0 20-32 25 62 20-32H1200" fill="none" stroke="url(#pulseGrad)" stroke-width="2"/>
+  </svg>
+</header>
+
+<main class="layout">
+  <section id="market" class="panel reveal">
+    <div class="sec-head">
+      <span class="sec-eyebrow e-green" data-i18n="secMarket">/// РЫНОК</span>
+      <h2 class="sec-title" data-i18n="marketTitle">Топ-50 криптовалют</h2>
+      <span class="sec-meta"><svg><use href="#i-clock"/></svg><span id="updInfo" data-i18n="launching">запуск…</span></span>
+    </div>
+    <div class="toolbar">
+      <div class="search">
+        <svg aria-hidden="true"><use href="#i-search"/></svg>
+        <input id="searchInp" type="text" data-i18n-ph="searchPh" placeholder="Поиск: BTC, Ethereum…">
+        <button class="clr hide" id="searchClr" data-i18n-aria="searchClear" data-i18n-title="searchClear">×</button>
+      </div>
+      <div class="chips" id="chips" role="group">
+        <button class="chip on" data-f="all" data-i18n="chipAll">Все 50</button>
+        <button class="chip" data-f="fav" data-i18n="chipFav">★ Избранное</button>
+        <button class="chip" data-f="up" data-i18n="chipUp">Растущие</button>
+        <button class="chip" data-f="down" data-i18n="chipDown">Падающие</button>
+        <button class="chip" data-f="arb" data-i18n="chipArb">Спред ≥0.3%</button>
+      </div>
+      <div class="tb-right">
+        <label class="sel"><span data-i18n="lblCycle">Цикл</span><select id="intSel"><option value="2">2с</option><option value="5" selected>5с</option><option value="10">10с</option><option value="30">30с</option></select></label>
+        <label class="sel"><span data-i18n="lblPrices">Цены</span><select id="srcSel"><option value="consensus" data-i18n="consensus">Консенсус</option></select></label>
+        <div class="seg" id="curSeg" role="group" aria-label="USD / RUB">
+          <button data-cur="usd" class="on">$</button>
+          <button data-cur="rub">₽</button>
+        </div>
+        <button class="btn" id="pauseBtn"><svg aria-hidden="true"><use id="pauseIco" href="#i-pause"/></svg><span id="pauseLbl">Пауза</span></button>
+        <button class="ibtn" id="refreshBtn" data-i18n-title="refreshNow" data-i18n-aria="refreshNow"><svg><use href="#i-refresh"/></svg></button>
+        <button class="ibtn" id="csvBtn" data-i18n-title="exportCsv" data-i18n-aria="exportCsv"><svg><use href="#i-download"/></svg></button>
+        <div class="ring" data-i18n-title="nextUpd">
+          <svg viewBox="0 0 22 22" aria-hidden="true"><circle class="rbg" cx="11" cy="11" r="8" fill="none" stroke-width="2.5"/><circle class="rfg" id="ringFg" cx="11" cy="11" r="8" fill="none" stroke-width="2.5" stroke-dasharray="50.27" stroke-dashoffset="0"/></svg>
+          <span id="ringTxt">5с</span>
+        </div>
+      </div>
+    </div>
+    <div class="banner hide" id="demoBanner">
+      <svg aria-hidden="true"><use href="#i-alert"/></svg>
+      <span><span data-i18n="demoA"></span><b data-i18n="demoB"></b><span data-i18n="demoC"></span></span>
+      <button class="btn" id="retryBtn"><svg><use href="#i-wifi"/></svg><span data-i18n="reconnect">Переподключиться</span></button>
+    </div>
+    <div class="tablewrap" id="tablewrap">
+      <table>
+        <thead><tr>
+          <th class="c-rank sortable asc" data-sort="rank" scope="col">#<svg class="s-ico"><use href="#i-sort"/></svg></th>
+          <th class="c-coin sortable" data-sort="name" scope="col"><span data-i18n="thCoin">Монета</span><svg class="s-ico"><use href="#i-sort"/></svg></th>
+          <th class="c-price sortable num" data-sort="price" scope="col"><span data-i18n="thPrice">Цена</span><svg class="s-ico"><use href="#i-sort"/></svg><small id="srcLbl">консенсус</small></th>
+          <th class="c-chg sortable num" data-sort="chg" scope="col"><span data-i18n="th24">24ч</span><svg class="s-ico"><use href="#i-sort"/></svg></th>
+          <th class="c-spark" scope="col" data-i18n="th7d">7 дней</th>
+          <th class="c-vol sortable num" data-sort="vol" scope="col"><span data-i18n="thVol">Объём 24ч</span><svg class="s-ico"><use href="#i-sort"/></svg></th>
+          <th class="c-cap sortable num" data-sort="cap" scope="col"><span data-i18n="thCap">Капитализация</span><svg class="s-ico"><use href="#i-sort"/></svg></th>
+          <th class="c-spread sortable num" data-sort="spread" scope="col"><span data-i18n="thSpread">Спред бирж</span><svg class="s-ico"><use href="#i-sort"/></svg></th>
+          <th class="c-fav" scope="col"><span class="sr-only" data-i18n="chipFav">★ Избранное</span></th>
+        </tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+      <div class="empty hide" id="empty">
+        <svg aria-hidden="true"><use href="#i-search"/></svg>
+        <p data-i18n="emptyText">Ничего не найдено. Попробуйте другой запрос или сбросьте фильтры.</p>
+        <button class="btn btn-primary" id="emptyReset" data-i18n="resetFilters">Сбросить фильтры</button>
+      </div>
+    </div>
+    <div class="table-foot"><span id="countLbl">—</span><span class="hint"><span data-i18n="rowHintA"></span><b data-i18n="rowHintB"></b><span data-i18n="rowHintC"></span></span></div>
+  </section>
+
+  <aside class="side">
+    <section id="arbitrage" class="panel reveal">
+      <div class="sec-head"><span class="sec-eyebrow e-mag" data-i18n="secArb">/// АРБИТРАЖ</span><h2 class="sec-title" data-i18n="arbTitle">Возможности</h2><span class="sec-meta"><svg><use href="#i-zap"/></svg><span data-i18n="top6">топ-6</span></span></div>
+      <div class="arb-list" id="arbList"></div>
+      <p class="fee-note" data-i18n="feeNote"></p>
+    </section>
+    <section id="exchanges" class="panel reveal">
+      <div class="sec-head"><span class="sec-eyebrow e-blue" data-i18n="secEx">/// БИРЖИ</span><h2 class="sec-title" data-i18n="exTitle">Источники</h2><span class="sec-meta"><svg><use href="#i-layers"/></svg><span data-i18n="sixApi">6 API</span></span></div>
+      <div class="ex-list" id="exList"></div>
+      <p class="ex-legend"><b data-i18n="pillSim">СИМ</b><span data-i18n="exLegendB"></span></p>
+      <div class="ex-actions"><button class="btn" id="exRetry"><svg><use href="#i-refresh"/></svg><span data-i18n="reconnectAll">Переподключить все</span></button></div>
+    </section>
+    <section id="feed" class="panel reveal">
+      <div class="sec-head"><span class="sec-eyebrow e-amber" data-i18n="secFeed">/// ЛЕНТА</span><h2 class="sec-title" data-i18n="feedTitle">События</h2><span class="sec-meta"><svg><use href="#i-activity"/></svg><span data-i18n="feedLive">live</span></span></div>
+      <ul class="feed-list" id="feedList"></ul>
+    </section>
+  </aside>
+</main>
+
+<footer class="footer">
+  <div><h4 data-i18n="fAboutH"></h4><span data-i18n="fAbout"></span></div>
+  <div><h4 data-i18n="fDiscH"></h4><span data-i18n="fDisc"></span></div>
+  <div><h4 data-i18n="fTechH"></h4><span data-i18n="fTech"></span></div>
+</footer>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-hidden="true" data-i18n-aria="drawerAria">
+  <div class="dr-head">
+    <span id="drIcon"></span>
+    <div class="dr-title"><b id="drName">—</b><small id="drSym">—</small></div>
+    <span class="dr-rank" id="drRank">#—</span>
+    <button class="fav" id="drFav"><svg><use href="#i-star"/></svg></button>
+    <button class="ibtn" id="drClose" data-i18n-aria="closeAria" data-i18n-title="closeAria"><svg><use href="#i-close"/></svg></button>
+  </div>
+  <div class="dr-body">
+    <div>
+      <div class="dr-price-row"><span class="dr-price" id="drPrice">—</span><span class="pill up" id="drChg">—</span></div>
+      <div class="dr-src" id="drSrc">—</div>
+    </div>
+    <div class="chart-box">
+      <div class="chart-head"><span data-i18n="chartLabel">Динамика · консенсус</span>
+        <div class="tf-seg" id="drTf"><button class="tf" data-tf="24h" data-i18n="h24">24ч</button><button class="tf on" data-tf="7d" data-i18n="d7">7д</button></div>
+      </div>
+      <canvas id="drChart"></canvas>
+    </div>
+    <div class="dr-spread"><span class="dr-spread-v" id="drSpread">—</span><span class="dr-spread-s" id="drSpreadSub">—</span></div>
+    <div class="dr-sec-l" data-i18n="exPricesLabel">Цены по биржам · от лучшей покупки</div>
+    <div class="dex-list" id="drEx"></div>
+    <div class="profit">
+      <div class="profit-head"><b style="font-size:12px" data-i18n="calcTitle">Калькулятор сделки</b><label><span data-i18n="amount">Сумма, $</span> <input id="amtInp" type="number" value="1000" min="10" step="100"></label></div>
+      <div class="p-row"><span><span data-i18n="buy">Покупка</span> · <small id="pcBuyEx">—</small></span><b id="pcBuy">—</b></div>
+      <div class="p-row"><span><span data-i18n="sell">Продажа</span> · <small id="pcSellEx">—</small></span><b id="pcSell">—</b></div>
+      <div class="p-row"><span data-i18n="gross">Валовая прибыль</span><b id="pcGross">—</b></div>
+      <div class="p-row"><span data-i18n="feesLbl">Комиссии (0,10% × 2)</span><b id="pcFees">—</b></div>
+      <div class="p-row p-net"><span data-i18n="net">Чистыми</span><b id="pcNet">—</b></div>
+      <p class="p-note" id="pcNote">—</p>
+    </div>
+  </div>
+</aside>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<noscript><div style="padding:100px 30px;text-align:center;color:#ffb020">Для работы терминала необходим JavaScript. · This terminal requires JavaScript.</div></noscript>
+
+<script>
+'use strict';
+/* ================= i18n ================= */
+const I18N={
+en:{locale:'en-US',units:['T','B','M','K'],secShort:'s',
+brandA:'CRYPTO',brandB:'PULSE',terminal:'terminal',docTitle:'CryptoPulse — LIVE top-50 crypto · exchange spreads',
+navMarket:'Market',navArb:'Arbitrage',navEx:'Exchanges',navFeed:'Feed',
+modeLive:'LIVE',modeDemo:'DEMO FEED',modeConnect:'CONNECTING…',
+soundOn:'Sound on — mute',soundOff:'Sound muted — unmute',toastSoundOn:'Event sounds enabled',toastSoundOff:'Sound muted',langLabel:'Interface language',langSet:'Interface language: {lang}',
+eyebrow:'TERMINAL · TOP-50 · 6 EXCHANGES · LIVE',h1a:'The market in real time.',h1b:'Prices, spreads, arbitrage.',
+sub:'Live quotes for the top-50 coins from Binance, Bybit, OKX, Kraken, KuCoin and Gate.io. The price gap between exchanges is recomputed every cycle — opportunities are visible instantly.',
+stCapL:'Top-50 market cap',stCapS:'total · live',stVolL:'24h volume',stVolS:'all coins',stDomL:'BTC dominance',stDomS:'within top-50',stSpreadL:'Average spread',stSpreadS:'across 6 exchanges',bestL:'Best opportunity right now',searching:'searching…',bestTitle:'Open exchange comparison',
+secMarket:'/// MARKET',marketTitle:'Top-50 cryptocurrencies',launching:'starting…',updAt:'updated {time} · cycle {n}s',paused:'paused',
+searchPh:'Search: BTC, Ethereum…',searchClear:'Clear search',chipAll:'All 50',chipFav:'★ Favorites',chipUp:'Gainers',chipDown:'Losers',chipArb:'Spread ≥0.3%',
+lblCycle:'Cycle',lblPrices:'Prices',consensus:'Consensus',pause:'Pause',resume:'Resume',refreshNow:'Refresh now',exportCsv:'Export CSV',nextUpd:'Until next refresh',
+demoA:'Exchanges are unreachable from this network — a realistic ',demoB:'demo feed',demoC:' is enabled. Everything runs on simulated quotes; the mode is honestly labeled.',reconnect:'Reconnect',
+thCoin:'Coin',thPrice:'Price',th24:'24h',th7d:'7 days',thVol:'Volume 24h',thCap:'Market cap',thSpread:'Exchange spread',
+emptyText:'Nothing found. Try another query or reset the filters.',resetFilters:'Reset filters',shown:'Showing {n} of {total}',rowHintA:'Click a row — ',rowHintB:'exchange price comparison',rowHintC:' and arbitrage calculator',
+secArb:'/// ARBITRAGE',arbTitle:'Opportunities',top6:'top-6',feeNote:'Spread = (max − min) / min. “Net” deducts taker fees 0.10% × 2. Transfers, network and book depth are not included.',belowFees:'below fees ({x})',arbWaiting:'Waiting for quotes from at least two exchanges…',
+secEx:'/// EXCHANGES',exTitle:'Sources',sixApi:'6 APIs',tickHeavy:'tick 30s',tickLight:'every cycle',ms:'ms',pairs:'{n}/50 pairs',simWord:'simulation',connecting:'connecting',exLegendB:' — exchange unavailable: the price is modeled from consensus with its own bias. Light APIs are polled every cycle, full tickers every 30s.',reconnectAll:'Reconnect all',pillLive:'LIVE',pillSim:'SIM',
+secFeed:'/// FEED',feedTitle:'Events',feedLive:'live',tagArb:'ARB',tagInfo:'INFO',tagNet:'NET',
+fStarted:'Terminal started · 50-coin seed · 7d history',fConnecting:'Connecting to 6 exchanges: Binance, Kraken, OKX, Bybit, KuCoin, Gate.io…',fExConnected:'{name}: connected · {n} pairs · {ms} ms',fExLost:'{name}: connection lost — prices modeled from consensus',fRetry:'Reconnect requested for all exchanges',fInterval:'Refresh interval: {n}s',fPaused:'Feed paused',fResumed:'Feed resumed',fMove:'{sym} {pct} per cycle · {price}',fArb:'New opportunity: {sym} — buy {buy} → sell {sell} · {pct}',fLive:'LIVE mode · real quotes from {n} exchanges',
+toastLive:'LIVE: {n} of 6 exchanges connected',toastDemo:'All exchanges unavailable — switched to demo feed',toastCsv:'CSV saved: 50 coins × 6 exchanges, USD',
+fAboutH:'CRYPTOPULSE · terminal',fAbout:'A single HTML file, no build. Quotes — public REST APIs of Binance, Kraken, OKX, Bybit, KuCoin and Gate.io; consensus — median of available exchanges. If the network is unavailable, a clearly labeled simulated feed takes over.',fDiscH:'Disclaimer',fDisc:'Data may be delayed and is not investment advice. Arbitrage calculations are estimates excluding withdrawal fees, network and slippage.',fTechH:'Tech',fTech:'RUB rate — frankfurter.dev (ECB); a fixed reference is used when unavailable. Settings and favorites are stored locally in your browser. 2026 · LIVE top-50',
+chartLabel:'Price action · consensus',h24:'24h',d7:'7d',spreadNone:'Not enough quotes to compare exchanges.',spreadMinMax:'min {min} ({minEx}) · max {max} ({maxEx})',exPricesLabel:'Exchange prices · from best buy',noPair:'NO PAIR',bestBuy:'BEST BUY',bestSell:'BEST SELL',toMin:'+{x}% vs min',onlyOne:'only one',
+calcTitle:'Trade calculator',amount:'Amount, $',buy:'Buy',sell:'Sell',gross:'Gross profit',feesLbl:'Fees (0.10% × 2)',net:'Net',calcNeed:'Quotes from at least two exchanges and an amount above zero are required.',calcOk:'the spread covers fees. Estimate excludes withdrawals, network and slippage.',calcBad:'the spread is below fees — this trade loses money.',
+now:'now',openCoin:'Open {name} — exchange comparison',favAdd:'Favorite {sym}',closeAria:'Close',drawerAria:'Coin details',drSrcConsensus:'consensus · median of available exchanges',sourceIs:'source: {name}'},
+zh:{locale:'zh-CN',units:['万亿','十亿','百万','千'],secShort:'秒',
+brandA:'加密',brandB:'脉搏',terminal:'终端',docTitle:'加密脉搏 — 实时前50加密货币 · 交易所价差',
+navMarket:'市场',navArb:'套利',navEx:'交易所',navFeed:'动态',
+modeLive:'实时',modeDemo:'演示',modeConnect:'连接中…',
+soundOn:'声音已开 — 静音',soundOff:'声音已关 — 开启',toastSoundOn:'事件提示音已开启',toastSoundOff:'声音已关闭',langLabel:'界面语言',langSet:'界面语言：{lang}',
+eyebrow:'终端 · TOP-50 · 6 家交易所 · 实时',h1a:'实时市场行情。',h1b:'价格、价差、套利。',
+sub:'来自 Binance、Bybit、OKX、Kraken、KuCoin 和 Gate.io 的前 50 名币种实时报价。每个周期重新计算交易所之间的价差——机会一目了然。',
+stCapL:'前50总市值',stCapS:'合计 · 实时',stVolL:'24小时成交量',stVolS:'全部币种',stDomL:'BTC 占比',stDomS:'在前50中',stSpreadL:'平均价差',stSpreadS:'6家交易所之间',bestL:'当前最佳机会',searching:'搜索中…',bestTitle:'打开交易所对比',
+secMarket:'/// 市场',marketTitle:'前50加密货币',launching:'启动中…',updAt:'已更新 {time} · 周期 {n}秒',paused:'已暂停',
+searchPh:'搜索：BTC、Ethereum…',searchClear:'清除搜索',chipAll:'全部 50',chipFav:'★ 收藏',chipUp:'上涨',chipDown:'下跌',chipArb:'价差 ≥0.3%',
+lblCycle:'周期',lblPrices:'价格源',consensus:'共识价',pause:'暂停',resume:'继续',refreshNow:'立即刷新',exportCsv:'导出 CSV',nextUpd:'距下次更新',
+demoA:'当前网络无法访问交易所——已启用逼真的',demoB:'演示数据流',demoC:'。所有功能基于模拟报价运行，模式已明确标注。',reconnect:'重新连接',
+thCoin:'币种',thPrice:'价格',th24:'24时',th7d:'7天',thVol:'24时成交量',thCap:'市值',thSpread:'交易所价差',
+emptyText:'未找到结果。请尝试其他关键词或重置筛选。',resetFilters:'重置筛选',shown:'显示 {n} / {total}',rowHintA:'点击行查看',rowHintB:'各交易所价格对比',rowHintC:'及套利计算器',
+secArb:'/// 套利',arbTitle:'机会',top6:'前6',feeNote:'价差 =（最高 − 最低）/ 最低。「净收益」已扣除吃单手续费 0.10% × 2。未计入转账、网络费及深度。',belowFees:'低于手续费 ({x})',arbWaiting:'等待至少两家交易所的报价…',
+secEx:'/// 交易所',exTitle:'数据源',sixApi:'6 个 API',tickHeavy:'30秒轮询',tickLight:'每周期',ms:'毫秒',pairs:'{n}/50 交易对',simWord:'模拟',connecting:'连接中',exLegendB:' — 交易所不可用：价格按共识价加独立偏移模拟。轻量 API 每周期轮询，完整行情每 30 秒。',reconnectAll:'全部重连',pillLive:'实时',pillSim:'模拟',
+secFeed:'/// 动态',feedTitle:'事件',feedLive:'实时',tagArb:'套利',tagInfo:'信息',tagNet:'网络',
+fStarted:'终端已启动 · 已加载50币种种子数据 · 7天历史',fConnecting:'正在连接6家交易所：Binance、Kraken、OKX、Bybit、KuCoin、Gate.io…',fExConnected:'{name}：连接成功 · {n} 个交易对 · {ms} 毫秒',fExLost:'{name}：连接中断——价格转为共识模拟',fRetry:'已请求重连所有交易所',fInterval:'更新间隔：{n}秒',fPaused:'数据流已暂停',fResumed:'数据流已恢复',fMove:'{sym} 每周期 {pct} · {price}',fArb:'新机会：{sym} — 买入 {buy} → 卖出 {sell} · {pct}',fLive:'实时模式 · {n} 家交易所真实报价',
+toastLive:'实时：已连接 {n} / 6 家交易所',toastDemo:'所有交易所不可用——已切换到演示数据流',toastCsv:'CSV 已保存：50 币种 × 6 交易所（美元）',
+fAboutH:'加密脉搏 · 终端',fAbout:'单文件 HTML，无需构建。报价来自 Binance、Kraken、OKX、Bybit、KuCoin、Gate.io 公开 REST API；共识价为可用交易所的中位数。网络不可用时启用明确标注的模拟数据流。',fDiscH:'免责声明',fDisc:'数据可能延迟，不构成投资建议。套利计算为估算，未计提现费、网络费与滑点。',fTechH:'技术',fTech:'卢布汇率 — frankfurter.dev（欧洲央行），不可用时使用固定参考值。设置与收藏仅保存在本地浏览器。2026 · LIVE top-50',
+chartLabel:'走势 · 共识价',h24:'24时',d7:'7天',spreadNone:'报价不足，无法比较交易所。',spreadMinMax:'最低 {min}（{minEx}）· 最高 {max}（{maxEx}）',exPricesLabel:'各交易所价格 · 按买入价排序',noPair:'无交易对',bestBuy:'最佳买入',bestSell:'最佳卖出',toMin:'+{x}% 高于最低',onlyOne:'唯一报价',
+calcTitle:'交易计算器',amount:'金额（$）',buy:'买入',sell:'卖出',gross:'毛利润',feesLbl:'手续费（0.10% × 2）',net:'净收益',calcNeed:'需要至少两家交易所的报价且金额大于零。',calcOk:'价差可覆盖手续费。估算未计提现、网络费与滑点。',calcBad:'价差低于手续费——该交易将亏损。',
+now:'现在',openCoin:'打开 {name} — 交易所对比',favAdd:'收藏 {sym}',closeAria:'关闭',drawerAria:'币种详情',drSrcConsensus:'共识价 · 可用交易所中位数',sourceIs:'来源：{name}'},
+hi:{locale:'hi-IN',units:['लाख करोड़','अरब','दस लाख','हज़ार'],secShort:'से',
+brandA:'क्रिप्टो',brandB:'पल्स',terminal:'टर्मिनल',docTitle:'क्रिप्टोपल्स — लाइव टॉप-50 क्रिप्टो · एक्सचेंज स्प्रेड',
+navMarket:'बाज़ार',navArb:'आर्बिट्राज',navEx:'एक्सचेंज',navFeed:'फ़ीड',
+modeLive:'लाइव',modeDemo:'डेमो',modeConnect:'जुड़ रहा…',
+soundOn:'ध्वनि चालू — बंद करें',soundOff:'ध्वनि बंद — चालू करें',toastSoundOn:'घटना ध्वनि चालू',toastSoundOff:'ध्वनि बंद',langLabel:'इंटरफ़ेस भाषा',langSet:'इंटरफ़ेस भाषा: {lang}',
+eyebrow:'टर्मिनल · टॉप-50 · 6 एक्सचेंज · लाइव',h1a:'रियल-टाइम में बाज़ार।',h1b:'भाव, स्प्रेड, आर्बिट्राज।',
+sub:'Binance, Bybit, OKX, Kraken, KuCoin और Gate.io से टॉप-50 सिक्कों के लाइव भाव। हर साइकल में एक्सचेंजों के बीच भाव-अंतर फिर से गिना जाता है — अवसर तुरंत दिखते हैं।',
+stCapL:'टॉप-50 पूंजीकरण',stCapS:'कुल · लाइव',stVolL:'24घं वॉल्यूम',stVolS:'सभी सिक्के',stDomL:'BTC वर्चस्व',stDomS:'टॉप-50 में',stSpreadL:'औसत स्प्रेड',stSpreadS:'6 एक्सचेंजों के बीच',bestL:'अभी सबसे अच्छा अवसर',searching:'खोज रहे हैं…',bestTitle:'एक्सचेंज तुलना खोलें',
+secMarket:'/// बाज़ार',marketTitle:'टॉप-50 क्रिप्टोकरेंसी',launching:'शुरू हो रहा…',updAt:'अपडेट {time} · साइकल {n}से',paused:'रुका हुआ',
+searchPh:'खोजें: BTC, Ethereum…',searchClear:'खोज साफ़ करें',chipAll:'सभी 50',chipFav:'★ पसंदीदा',chipUp:'बढ़ते',chipDown:'गिरते',chipArb:'स्प्रेड ≥0.3%',
+lblCycle:'साइकल',lblPrices:'भाव-स्रोत',consensus:'कंसेंसस',pause:'रोकें',resume:'जारी रखें',refreshNow:'अभी अपडेट करें',exportCsv:'CSV निर्यात',nextUpd:'अगले अपडेट तक',
+demoA:'इस नेटवर्क से एक्सचेंज उपलब्ध नहीं — यथार्थवादी ',demoB:'डेमो-स्ट्रीम',demoC:' चालू है। सभी फ़ीचर सिम्युलेटेड भावों पर चलते हैं; मोड स्पष्ट रूप से चिह्नित है।',reconnect:'फिर से कनेक्ट करें',
+thCoin:'सिक्का',thPrice:'भाव',th24:'24घं',th7d:'7 दिन',thVol:'वॉल्यूम 24घं',thCap:'पूंजीकरण',thSpread:'एक्सचेंज स्प्रेड',
+emptyText:'कुछ नहीं मिला। दूसरी क्वेरी आज़माएँ या फ़िल्टर रीसेट करें।',resetFilters:'फ़िल्टर रीसेट',shown:'{total} में से {n} दिखाए',rowHintA:'पंक्ति पर क्लिक — ',rowHintB:'एक्सचेंज भाव तुलना',rowHintC:' और आर्बिट्राज कैलकुलेटर',
+secArb:'/// आर्बिट्राज',arbTitle:'अवसर',top6:'टॉप-6',feeNote:'स्प्रेड = (अधिकतम − न्यूनतम) / न्यूनतम। «शुद्ध» में टेकर शुल्क 0.10% × 2 घटाया गया है। ट्रांसफ़र, नेटवर्क और गहराई शामिल नहीं।',belowFees:'शुल्क से कम ({x})',arbWaiting:'कम-से-कम दो एक्सचेंजों के भाव की प्रतीक्षा…',
+secEx:'/// एक्सचेंज',exTitle:'स्रोत',sixApi:'6 API',tickHeavy:'टिक 30से',tickLight:'हर साइकल',ms:'मि.से.',pairs:'{n}/50 जोड़े',simWord:'सिमुलेशन',connecting:'कनेक्ट हो रहा',exLegendB:' — एक्सचेंज अनुपलब्ध: भाव कंसेंसस से व्यक्तिगत ऑफ़सेट के साथ मॉडल किए जाते हैं। हल्के API हर साइकल, पूर्ण टिकर हर 30से।',reconnectAll:'सभी पुनः कनेक्ट',pillLive:'लाइव',pillSim:'सिम',
+secFeed:'/// फ़ीड',feedTitle:'घटनाएँ',feedLive:'लाइव',tagArb:'आर्ब',tagInfo:'सूचना',tagNet:'नेट',
+fStarted:'टर्मिनल शुरू · 50 सिक्कों का सीड · 7दिन इतिहास',fConnecting:'6 एक्सचेंजों से कनेक्ट हो रहा: Binance, Kraken, OKX, Bybit, KuCoin, Gate.io…',fExConnected:'{name}: कनेक्शन स्थापित · {n} जोड़े · {ms} मि.से.',fExLost:'{name}: कनेक्शन टूटा — भाव कंसेंसस से मॉडल होंगे',fRetry:'सभी एक्सचेंजों से पुनः कनेक्शन का अनुरोध',fInterval:'अपडेट अंतराल: {n}से',fPaused:'स्ट्रीम रोकी गई',fResumed:'स्ट्रीम फिर शुरू',fMove:'{sym} प्रति साइकल {pct} · {price}',fArb:'नया अवसर: {sym} — {buy} पर खरीदें → {sell} पर बेचें · {pct}',fLive:'लाइव मोड · {n} एक्सचेंजों के वास्तविक भाव',
+toastLive:'लाइव: {n}/6 एक्सचेंज कनेक्ट',toastDemo:'सभी एक्सचेंज अनुपलब्ध — डेमो-स्ट्रीम पर स्विच',toastCsv:'CSV सहेजा गया: 50 सिक्के × 6 एक्सचेंज, USD',
+fAboutH:'क्रिप्टोपल्स · टर्मिनल',fAbout:'बिना बिल्ड की एकल HTML फ़ाइल। भाव — Binance, Kraken, OKX, Bybit, KuCoin, Gate.io के सार्वजनिक REST API; कंसेंसस — उपलब्ध एक्सचेंजों का मीडियन। नेटवर्क अनुपलब्ध होने पर चिह्नित सिम्युलेटेड स्ट्रीम चालू होती है।',fDiscH:'अस्वीकरण',fDisc:'डेटा में देरी हो सकती है; यह निवेश सलाह नहीं है। आर्बिट्राज गणनाएँ निकासी शुल्क, नेटवर्क और स्लिपेज के बिना अनुमान हैं।',fTechH:'तकनीक',fTech:'₽ दर — frankfurter.dev (ECB); अनुपलब्ध होने पर निश्चित संदर्भ। सेटिंग्स व पसंदीदा केवल ब्राउज़र में स्थानीय रूप से सहेजे जाते हैं। 2026 · LIVE top-50',
+chartLabel:'गतिविधि · कंसेंसस',h24:'24घं',d7:'7दि',spreadNone:'तुलना के लिए पर्याप्त भाव नहीं।',spreadMinMax:'न्यून {min} ({minEx}) · अधिक {max} ({maxEx})',exPricesLabel:'एक्सचेंज भाव · सर्वोत्तम खरीद से',noPair:'जोड़ी नहीं',bestBuy:'सर्वोत्तम खरीद',bestSell:'सर्वोत्तम बिक्री',toMin:'न्यून से +{x}%',onlyOne:'एकमात्र',
+calcTitle:'सौदा कैलकुलेटर',amount:'राशि, $',buy:'खरीद',sell:'बिक्री',gross:'सकल लाभ',feesLbl:'शुल्क (0.10% × 2)',net:'शुद्ध',calcNeed:'कम-से-कम दो एक्सचेंजों के भाव और शून्य से बड़ी राशि चाहिए।',calcOk:'स्प्रेड शुल्क कवर करता है। अनुमान में निकासी, नेटवर्क व स्लिपेज नहीं।',calcBad:'स्प्रेड शुल्क से कम — सौदा घाटे में है।',
+now:'अभी',openCoin:'{name} खोलें — एक्सचेंज तुलना',favAdd:'पसंदीदा {sym}',closeAria:'बंद करें',drawerAria:'सिक्का विवरण',drSrcConsensus:'कंसेंसस · उपलब्ध एक्सचेंजों का मीडियन',sourceIs:'स्रोत: {name}'},
+es:{locale:'es-ES',units:['bill.','mil M','mill.','mil'],secShort:'s',
+brandA:'CRYPTO',brandB:'PULSE',terminal:'terminal',docTitle:'CryptoPulse — LIVE top-50 cripto · spreads de exchanges',
+navMarket:'Mercado',navArb:'Arbitraje',navEx:'Exchanges',navFeed:'Feed',
+modeLive:'EN VIVO',modeDemo:'DEMO',modeConnect:'CONECTANDO…',
+soundOn:'Sonido activado — silenciar',soundOff:'Sonido silenciado — activar',toastSoundOn:'Sonidos de eventos activados',toastSoundOff:'Sonido silenciado',langLabel:'Idioma de la interfaz',langSet:'Idioma de la interfaz: {lang}',
+eyebrow:'TERMINAL · TOP-50 · 6 EXCHANGES · LIVE',h1a:'El mercado en tiempo real.',h1b:'Precios, spreads, arbitraje.',
+sub:'Cotizaciones en vivo de las 50 principales monedas desde Binance, Bybit, OKX, Kraken, KuCoin y Gate.io. El spread entre exchanges se recalcula en cada ciclo: las oportunidades se ven al instante.',
+stCapL:'Capitalización top-50',stCapS:'total · en vivo',stVolL:'Volumen 24h',stVolS:'todas las monedas',stDomL:'Dominancia BTC',stDomS:'en el top-50',stSpreadL:'Spread medio',stSpreadS:'entre 6 exchanges',bestL:'Mejor oportunidad ahora',searching:'buscando…',bestTitle:'Abrir comparación de exchanges',
+secMarket:'/// MERCADO',marketTitle:'Top-50 criptomonedas',launching:'iniciando…',updAt:'actualizado {time} · ciclo {n}s',paused:'en pausa',
+searchPh:'Buscar: BTC, Ethereum…',searchClear:'Borrar búsqueda',chipAll:'Todas 50',chipFav:'★ Favoritas',chipUp:'Subiendo',chipDown:'Bajando',chipArb:'Spread ≥0.3%',
+lblCycle:'Ciclo',lblPrices:'Precios',consensus:'Consenso',pause:'Pausa',resume:'Reanudar',refreshNow:'Actualizar ahora',exportCsv:'Exportar CSV',nextUpd:'Hasta la próxima actualización',
+demoA:'Exchanges no accesibles desde esta red: se activó un ',demoB:'flujo demo',demoC:' realista. Todo funciona con cotizaciones simuladas; el modo está marcado con honestidad.',reconnect:'Reconectar',
+thCoin:'Moneda',thPrice:'Precio',th24:'24h',th7d:'7 días',thVol:'Volumen 24h',thCap:'Capitalización',thSpread:'Spread exchanges',
+emptyText:'No se encontró nada. Prueba otra consulta o restablece los filtros.',resetFilters:'Restablecer filtros',shown:'Mostrando {n} de {total}',rowHintA:'Clic en una fila: ',rowHintB:'comparación de precios por exchange',rowHintC:' y calculadora de arbitraje',
+secArb:'/// ARBITRAJE',arbTitle:'Oportunidades',top6:'top-6',feeNote:'Spread = (máx − mín) / mín. «Neto» descuenta comisiones taker 0,10% × 2. No incluye transferencias, red ni profundidad.',belowFees:'bajo comisiones ({x})',arbWaiting:'Esperando cotizaciones de al menos dos exchanges…',
+secEx:'/// EXCHANGES',exTitle:'Fuentes',sixApi:'6 APIs',tickHeavy:'tick 30s',tickLight:'cada ciclo',ms:'ms',pairs:'{n}/50 pares',simWord:'simulación',connecting:'conectando',exLegendB:' — exchange no disponible: el precio se modela desde el consenso con un sesgo propio. Las API ligeras se consultan cada ciclo; los tickers completos, cada 30s.',reconnectAll:'Reconectar todo',pillLive:'VIVO',pillSim:'SIM',
+secFeed:'/// FEED',feedTitle:'Eventos',feedLive:'live',tagArb:'ARB',tagInfo:'INFO',tagNet:'RED',
+fStarted:'Terminal iniciado · semilla de 50 monedas · historial 7d',fConnecting:'Conectando a 6 exchanges: Binance, Kraken, OKX, Bybit, KuCoin, Gate.io…',fExConnected:'{name}: conexión establecida · {n} pares · {ms} ms',fExLost:'{name}: conexión perdida — precios modelados desde el consenso',fRetry:'Reconexión solicitada a todos los exchanges',fInterval:'Intervalo de actualización: {n}s',fPaused:'Flujo en pausa',fResumed:'Flujo reanudado',fMove:'{sym} {pct} por ciclo · {price}',fArb:'Nueva oportunidad: {sym} — comprar {buy} → vender {sell} · {pct}',fLive:'Modo LIVE · cotizaciones reales de {n} exchanges',
+toastLive:'LIVE: {n} de 6 exchanges conectados',toastDemo:'Todos los exchanges no disponibles — cambiado a flujo demo',toastCsv:'CSV guardado: 50 monedas × 6 exchanges, USD',
+fAboutH:'CRYPTOPULSE · terminal',fAbout:'Un solo archivo HTML sin build. Cotizaciones: API REST públicas de Binance, Kraken, OKX, Bybit, KuCoin y Gate.io; consenso: mediana de los exchanges disponibles. Si la red no está disponible, se activa un flujo simulado marcado.',fDiscH:'Descargo',fDisc:'Los datos pueden retrasarse y no constituyen asesoramiento de inversión. Los cálculos de arbitraje son estimaciones sin comisiones de retiro, red ni deslizamiento.',fTechH:'Técnica',fTech:'Tipo ₽ — frankfurter.dev (BCE); si no está disponible, referencia fija. Ajustes y favoritos se guardan localmente en el navegador. 2026 · LIVE top-50',
+chartLabel:'Dinámica · consenso',h24:'24h',d7:'7d',spreadNone:'Faltan cotizaciones para comparar exchanges.',spreadMinMax:'mín {min} ({minEx}) · máx {max} ({maxEx})',exPricesLabel:'Precios por exchange · desde la mejor compra',noPair:'SIN PAR',bestBuy:'MEJOR COMPRA',bestSell:'MEJOR VENTA',toMin:'+{x}% vs mín',onlyOne:'única',
+calcTitle:'Calculadora de operación',amount:'Importe, $',buy:'Compra',sell:'Venta',gross:'Beneficio bruto',feesLbl:'Comisiones (0,10% × 2)',net:'Neto',calcNeed:'Se necesitan cotizaciones de al menos dos exchanges y un importe mayor que cero.',calcOk:'el spread cubre las comisiones. Estimación sin retiros, red ni deslizamiento.',calcBad:'el spread es menor que las comisiones: la operación pierde dinero.',
+now:'ahora',openCoin:'Abrir {name} — comparación por exchange',favAdd:'Favorita {sym}',closeAria:'Cerrar',drawerAria:'Detalles de la moneda',drSrcConsensus:'consenso · mediana de los exchanges disponibles',sourceIs:'fuente: {name}'},
+fr:{locale:'fr-FR',units:['billion','Md','M','k'],secShort:'s',
+brandA:'CRYPTO',brandB:'PULSE',terminal:'terminal',docTitle:'CryptoPulse — LIVE top-50 crypto · spreads des exchanges',
+navMarket:'Marché',navArb:'Arbitrage',navEx:'Exchanges',navFeed:'Flux',
+modeLive:'EN DIRECT',modeDemo:'DÉMO',modeConnect:'CONNEXION…',
+soundOn:'Son activé — couper',soundOff:'Son coupé — activer',toastSoundOn:'Sons d’événements activés',toastSoundOff:'Son coupé',langLabel:'Langue de l’interface',langSet:'Langue de l’interface : {lang}',
+eyebrow:'TERMINAL · TOP-50 · 6 EXCHANGES · LIVE',h1a:'Le marché en temps réel.',h1b:'Cours, spreads, arbitrage.',
+sub:'Cotations en direct du top-50 depuis Binance, Bybit, OKX, Kraken, KuCoin et Gate.io. L’écart de cours entre exchanges est recalculé à chaque cycle — les opportunités se voient immédiatement.',
+stCapL:'Capitalisation top-50',stCapS:'total · en direct',stVolL:'Volume 24h',stVolS:'toutes les pièces',stDomL:'Dominance BTC',stDomS:'dans le top-50',stSpreadL:'Spread moyen',stSpreadS:'entre 6 exchanges',bestL:'Meilleure opportunité',searching:'recherche…',bestTitle:'Ouvrir la comparaison des exchanges',
+secMarket:'/// MARCHÉ',marketTitle:'Top-50 cryptomonnaies',launching:'démarrage…',updAt:'mis à jour {time} · cycle {n}s',paused:'en pause',
+searchPh:'Rechercher : BTC, Ethereum…',searchClear:'Effacer la recherche',chipAll:'Toutes 50',chipFav:'★ Favoris',chipUp:'En hausse',chipDown:'En baisse',chipArb:'Spread ≥0.3%',
+lblCycle:'Cycle',lblPrices:'Cours',consensus:'Consensus',pause:'Pause',resume:'Reprendre',refreshNow:'Actualiser',exportCsv:'Exporter CSV',nextUpd:'Avant la prochaine mise à jour',
+demoA:'Exchanges inaccessibles depuis ce réseau — un ',demoB:'flux démo',demoC:' réaliste est activé. Tout fonctionne sur des cotations simulées, le mode est clairement indiqué.',reconnect:'Reconnecter',
+thCoin:'Pièce',thPrice:'Cours',th24:'24h',th7d:'7 jours',thVol:'Volume 24h',thCap:'Capitalisation',thSpread:'Spread exchanges',
+emptyText:'Aucun résultat. Essayez une autre requête ou réinitialisez les filtres.',resetFilters:'Réinitialiser les filtres',shown:'{n} sur {total} affichées',rowHintA:'Clic sur une ligne — ',rowHintB:'comparaison des cours par exchange',rowHintC:' et calculateur d’arbitrage',
+secArb:'/// ARBITRAGE',arbTitle:'Opportunités',top6:'top-6',feeNote:'Spread = (max − min) / min. « Net » déduit les frais taker 0,10% × 2. Transferts, réseau et profondeur non inclus.',belowFees:'sous les frais ({x})',arbWaiting:'En attente de cotations d’au moins deux exchanges…',
+secEx:'/// EXCHANGES',exTitle:'Sources',sixApi:'6 API',tickHeavy:'tick 30s',tickLight:'chaque cycle',ms:'ms',pairs:'{n}/50 paires',simWord:'simulation',connecting:'connexion',exLegendB:' — exchange indisponible : le cours est modélisé depuis le consensus avec un biais propre. Les API légères sont interrogées à chaque cycle, les tickers complets toutes les 30s.',reconnectAll:'Tout reconnecter',pillLive:'DIRECT',pillSim:'SIM',
+secFeed:'/// FLUX',feedTitle:'Événements',feedLive:'live',tagArb:'ARB',tagInfo:'INFO',tagNet:'RÉSEAU',
+fStarted:'Terminal démarré · seed de 50 pièces · historique 7j',fConnecting:'Connexion à 6 exchanges : Binance, Kraken, OKX, Bybit, KuCoin, Gate.io…',fExConnected:'{name} : connecté · {n} paires · {ms} ms',fExLost:'{name} : connexion perdue — cours modélisés depuis le consensus',fRetry:'Reconnexion demandée à tous les exchanges',fInterval:'Intervalle de mise à jour : {n}s',fPaused:'Flux en pause',fResumed:'Flux repris',fMove:'{sym} {pct} par cycle · {price}',fArb:'Nouvelle opportunité : {sym} — acheter {buy} → vendre {sell} · {pct}',fLive:'Mode LIVE · cotations réelles de {n} exchanges',
+toastLive:'LIVE : {n} exchanges sur 6 connectés',toastDemo:'Tous les exchanges indisponibles — passage en flux démo',toastCsv:'CSV enregistré : 50 pièces × 6 exchanges, USD',
+fAboutH:'CRYPTOPULSE · terminal',fAbout:'Un seul fichier HTML, sans build. Cotations : API REST publiques de Binance, Kraken, OKX, Bybit, KuCoin et Gate.io ; consensus : médiane des exchanges disponibles. Si le réseau est indisponible, un flux simulé clairement indiqué prend le relais.',fDiscH:'Avertissement',fDisc:'Les données peuvent être retardées et ne constituent pas un conseil en investissement. Les calculs d’arbitrage sont des estimations hors frais de retrait, réseau et glissement.',fTechH:'Technique',fTech:'Taux ₽ — frankfurter.dev (BCE) ; sinon référence fixe. Réglages et favoris stockés localement dans le navigateur. 2026 · LIVE top-50',
+chartLabel:'Évolution · consensus',h24:'24h',d7:'7j',spreadNone:'Cotations insuffisantes pour comparer les exchanges.',spreadMinMax:'min {min} ({minEx}) · max {max} ({maxEx})',exPricesLabel:'Cours par exchange · depuis le meilleur achat',noPair:'PAS DE PAIRE',bestBuy:'MEILLEUR ACHAT',bestSell:'MEILLEURE VENTE',toMin:'+{x}% vs min',onlyOne:'unique',
+calcTitle:'Calculateur d’opération',amount:'Montant, $',buy:'Achat',sell:'Vente',gross:'Profit brut',feesLbl:'Frais (0,10% × 2)',net:'Net',calcNeed:'Il faut les cotations d’au moins deux exchanges et un montant supérieur à zéro.',calcOk:'le spread couvre les frais. Estimation hors retraits, réseau et glissement.',calcBad:'le spread est inférieur aux frais — l’opération est perdante.',
+now:'maintenant',openCoin:'Ouvrir {name} — comparaison des exchanges',favAdd:'Favori {sym}',closeAria:'Fermer',drawerAria:'Détails de la pièce',drSrcConsensus:'consensus · médiane des exchanges disponibles',sourceIs:'source : {name}'},
+ar:{locale:'ar-EG-u-nu-latn',units:['تريليون','مليار','مليون','ألف'],secShort:'ث',
+brandA:'نبض',brandB:'كريبتو',terminal:'طرفية',docTitle:'نبض كريبتو — أفضل 50 عملة مباشرة · فروق المنصات',
+navMarket:'السوق',navArb:'المراجحة',navEx:'المنصات',navFeed:'البث',
+modeLive:'مباشر',modeDemo:'تجريبي',modeConnect:'جارٍ الاتصال…',
+soundOn:'الصوت مفعّل — كتم',soundOff:'الصوت مكتوم — تفعيل',toastSoundOn:'أصوات الأحداث مفعلة',toastSoundOff:'تم كتم الصوت',langLabel:'لغة الواجهة',langSet:'لغة الواجهة: {lang}',
+eyebrow:'الطرفية · أفضل 50 · 6 منصات · مباشر',h1a:'السوق في الوقت الفعلي.',h1b:'الأسعار، الفروق، المراجحة.',
+sub:'أسعار مباشرة لأفضل 50 عملة من Binance وBybit وOKX وKraken وKuCoin وGate.io. يُعاد حساب فرق الأسعار بين المنصات في كل دورة — الفرص تظهر فورًا.',
+stCapL:'القيمة السوقية لأفضل 50',stCapS:'الإجمالي · مباشر',stVolL:'حجم التداول 24س',stVolS:'جميع العملات',stDomL:'هيمنة BTC',stDomS:'ضمن أفضل 50',stSpreadL:'متوسط الفارق',stSpreadS:'بين 6 منصات',bestL:'أفضل فرصة الآن',searching:'جارٍ البحث…',bestTitle:'افتح مقارنة المنصات',
+secMarket:'/// السوق',marketTitle:'أفضل 50 عملة رقمية',launching:'جارٍ التشغيل…',updAt:'حُدّث {time} · دورة {n}ث',paused:'متوقف',
+searchPh:'ابحث: BTC، Ethereum…',searchClear:'مسح البحث',chipAll:'الكل 50',chipFav:'★ المفضلة',chipUp:'صاعدة',chipDown:'هابطة',chipArb:'فارق ≥0.3%',
+lblCycle:'الدورة',lblPrices:'مصدر الأسعار',consensus:'الإجماع',pause:'إيقاف',resume:'استئناف',refreshNow:'حدّث الآن',exportCsv:'تصدير CSV',nextUpd:'حتى التحديث التالي',
+demoA:'لا يمكن الوصول إلى المنصات من هذه الشبكة — تم تفعيل ',demoB:'بث تجريبي',demoC:' واقعي. كل الوظائف تعمل على أسعار محاكاة، والوضع مُعلَّم بوضوح.',reconnect:'إعادة الاتصال',
+thCoin:'العملة',thPrice:'السعر',th24:'24س',th7d:'7 أيام',thVol:'الحجم 24س',thCap:'القيمة السوقية',thSpread:'فارق المنصات',
+emptyText:'لا توجد نتائج. جرّب بحثًا آخر أو أعد ضبط المرشحات.',resetFilters:'إعادة ضبط المرشحات',shown:'عرض {n} من {total}',rowHintA:'انقر على صف — ',rowHintB:'مقارنة الأسعار بين المنصات',rowHintC:' وحاسبة المراجحة',
+secArb:'/// المراجحة',arbTitle:'الفرص',top6:'أفضل 6',feeNote:'الفارق = (الأعلى − الأدنى) / الأدنى. «الصافي» يخصم رسوم الآخذ 0.10% × 2. لا يشمل التحويلات أو الشبكة أو العمق.',belowFees:'أقل من الرسوم ({x})',arbWaiting:'بانتظار أسعار من منصتين على الأقل…',
+secEx:'/// المنصات',exTitle:'المصادر',sixApi:'6 واجهات',tickHeavy:'نبض 30ث',tickLight:'كل دورة',ms:'مل.ث',pairs:'{n}/50 زوجًا',simWord:'محاكاة',connecting:'جارٍ الاتصال',exLegendB:' — المنصة غير متاحة: يُنمذج السعر من الإجماع مع انحياز خاص. تُستعلم الواجهات الخفيفة كل دورة، والقوائم الكاملة كل 30ث.',reconnectAll:'إعادة الاتصال بالكل',pillLive:'مباشر',pillSim:'محاكى',
+secFeed:'/// البث',feedTitle:'الأحداث',feedLive:'مباشر',tagArb:'مراجحة',tagInfo:'خبر',tagNet:'شبكة',
+fStarted:'تم تشغيل الطرفية · بيانات 50 عملة · تاريخ 7 أيام',fConnecting:'جارٍ الاتصال بست منصات: Binance وKraken وOKX وBybit وKuCoin وGate.io…',fExConnected:'{name}: تم الاتصال · {n} زوجًا · {ms} مل.ث',fExLost:'{name}: انقطع الاتصال — تُنمذج الأسعار من الإجماع',fRetry:'طُلبت إعادة الاتصال بجميع المنصات',fInterval:'فترة التحديث: {n}ث',fPaused:'أُوقف البث مؤقتًا',fResumed:'استُؤنف البث',fMove:'{sym} {pct} لكل دورة · {price}',fArb:'فرصة جديدة: {sym} — اشترِ من {buy} ← بع في {sell} · {pct}',fLive:'وضع مباشر · أسعار حقيقية من {n} منصات',
+toastLive:'مباشر: اتصلت {n} من 6 منصات',toastDemo:'جميع المنصات غير متاحة — تم التحويل إلى البث التجريبي',toastCsv:'تم حفظ CSV: 50 عملة × 6 منصات، بالدولار',
+fAboutH:'نبض كريبتو · الطرفية',fAbout:'ملف HTML واحد دون بناء. الأسعار من واجهات REST العامة لـ Binance وKraken وOKX وBybit وKuCoin وGate.io؛ الإجماع هو وسيط المنصات المتاحة. عند تعذر الشبكة يعمل بث محاكاة مُعلَّم بوضوح.',fDiscH:'إخلاء مسؤولية',fDisc:'قد تتأخر البيانات وهي ليست نصيحة استثمارية. حسابات المراجحة تقديرية دون رسوم السحب أو الشبكة أو الانزلاق.',fTechH:'التقنية',fTech:'سعر الروبل — frankfurter.dev (البنك المركزي الأوروبي)؛ عند تعذره تُستخدم قيمة مرجعية ثابتة. تُحفظ الإعدادات والمفضلة محليًا في المتصفح. 2026 · LIVE top-50',
+chartLabel:'الحركة · الإجماع',h24:'24س',d7:'7ي',spreadNone:'لا توجد أسعار كافية لمقارنة المنصات.',spreadMinMax:'الأدنى {min} ({minEx}) · الأعلى {max} ({maxEx})',exPricesLabel:'أسعار المنصات · من أفضل شراء',noPair:'لا زوج',bestBuy:'أفضل شراء',bestSell:'أفضل بيع',toMin:'+{x}% فوق الأدنى',onlyOne:'الوحيدة',
+calcTitle:'حاسبة الصفقة',amount:'المبلغ، $',buy:'الشراء',sell:'البيع',gross:'الربح الإجمالي',feesLbl:'الرسوم (0.10% × 2)',net:'الصافي',calcNeed:'يلزم أسعار من منصتين على الأقل ومبلغ أكبر من الصفر.',calcOk:'الفارق يغطي الرسوم. تقدير دون السحب أو الشبكة أو الانزلاق.',calcBad:'الفارق أقل من الرسوم — الصفقة خاسرة.',
+now:'الآن',openCoin:'افتح {name} — مقارنة المنصات',favAdd:'مفضلة {sym}',closeAria:'إغلاق',drawerAria:'تفاصيل العملة',drSrcConsensus:'الإجماع · وسيط المنصات المتاحة',sourceIs:'المصدر: {name}'},
+bn:{locale:'bn-BD-u-nu-latn',units:['লক্ষ কোটি','শত কোটি','দশ লক্ষ','হাজার'],secShort:'সে',
+brandA:'ক্রিপ্টো',brandB:'পালস',terminal:'টার্মিনাল',docTitle:'ক্রিপ্টোপালস — লাইভ টপ-50 ক্রিপ্টো · এক্সচেঞ্জ স্প্রেড',
+navMarket:'বাজার',navArb:'আরবিট্রাজ',navEx:'এক্সচেঞ্জ',navFeed:'ফিড',
+modeLive:'লাইভ',modeDemo:'ডেমো',modeConnect:'সংযোগ…',
+soundOn:'শব্দ চালু — বন্ধ করুন',soundOff:'শব্দ বন্ধ — চালু করুন',toastSoundOn:'ইভেন্ট শব্দ চালু',toastSoundOff:'শব্দ বন্ধ',langLabel:'ইন্টারফেস ভাষা',langSet:'ইন্টারফেস ভাষা: {lang}',
+eyebrow:'টার্মিনাল · টপ-50 · 6 এক্সচেঞ্জ · লাইভ',h1a:'রিয়েল-টাইমে বাজার।',h1b:'দাম, স্প্রেড, আরবিট্রাজ।',
+sub:'Binance, Bybit, OKX, Kraken, KuCoin ও Gate.io থেকে টপ-50 কয়েনের লাইভ দাম। প্রতি সাইকেলে এক্সচেঞ্জগুলোর মধ্যে দামের পার্থক্য নতুন করে গণনা হয় — সুযোগ সঙ্গে সঙ্গে দেখা যায়।',
+stCapL:'টপ-50 মূলধন',stCapS:'মোট · লাইভ',stVolL:'24ঘ ভলিউম',stVolS:'সব কয়েন',stDomL:'BTC আধিপত্য',stDomS:'টপ-50-এ',stSpreadL:'গড় স্প্রেড',stSpreadS:'6 এক্সচেঞ্জের মধ্যে',bestL:'এখন সেরা সুযোগ',searching:'খোঁজা হচ্ছে…',bestTitle:'এক্সচেঞ্জ তুলনা খুলুন',
+secMarket:'/// বাজার',marketTitle:'টপ-50 ক্রিপ্টোকারেন্সি',launching:'চালু হচ্ছে…',updAt:'আপডেট {time} · সাইকেল {n}সে',paused:'বিরতিতে',
+searchPh:'খুঁজুন: BTC, Ethereum…',searchClear:'অনুসন্ধান মুছুন',chipAll:'সব 50',chipFav:'★ প্রিয়',chipUp:'বাড়ছে',chipDown:'কমছে',chipArb:'স্প্রেড ≥0.3%',
+lblCycle:'সাইকেল',lblPrices:'দামের উৎস',consensus:'কনসেনসাস',pause:'বিরতি',resume:'চালিয়ে যান',refreshNow:'এখনই আপডেট',exportCsv:'CSV রপ্তানি',nextUpd:'পরবর্তী আপডেট পর্যন্ত',
+demoA:'এই নেটওয়ার্ক থেকে এক্সচেঞ্জ পাওয়া যাচ্ছে না — বাস্তবসম্মত ',demoB:'ডেমো-স্ট্রিম',demoC:' চালু। সব ফিচার সিমুলেটেড দামে চলে; মোড স্পষ্টভাবে চিহ্নিত।',reconnect:'পুনঃসংযোগ',
+thCoin:'কয়েন',thPrice:'দাম',th24:'24ঘ',th7d:'7 দিন',thVol:'ভলিউম 24ঘ',thCap:'মূলধন',thSpread:'এক্সচেঞ্জ স্প্রেড',
+emptyText:'কিছু পাওয়া যায়নি। অন্য কোয়েরি চেষ্টা করুন বা ফিল্টার রিসেট করুন।',resetFilters:'ফিল্টার রিসেট',shown:'{total}-এর মধ্যে {n} দেখানো',rowHintA:'সারিতে ক্লিক — ',rowHintB:'এক্সচেঞ্জ দাম তুলনা',rowHintC:' ও আরবিট্রাজ ক্যালকুলেটর',
+secArb:'/// আরবিট্রাজ',arbTitle:'সুযোগ',top6:'টপ-6',feeNote:'স্প্রেড = (সর্বোচ্চ − সর্বনিম্ন) / সর্বনিম্ন। «নিট» থেকে টেকার ফি 0.10% × 2 বাদ। ট্রান্সফার, নেটওয়ার্ক ও গভীরতা ধরা হয়নি।',belowFees:'ফি-এর নিচে ({x})',arbWaiting:'অন্তত দুই এক্সচেঞ্জের দামের অপেক্ষা…',
+secEx:'/// এক্সচেঞ্জ',exTitle:'উৎস',sixApi:'6 API',tickHeavy:'টিক 30সে',tickLight:'প্রতি সাইকেল',ms:'মি.সে.',pairs:'{n}/50 জোড়া',simWord:'সিমুলেশন',connecting:'সংযোগ হচ্ছে',exLegendB:' — এক্সচেঞ্জ অনুপলব্ধ: দাম কনসেনসাস থেকে নিজস্ব অফসেট দিয়ে মডেল করা হয়। হালকা API প্রতি সাইকেলে, পূর্ণ টিকার প্রতি 30সে।',reconnectAll:'সব পুনঃসংযোগ',pillLive:'লাইভ',pillSim:'সিম',
+secFeed:'/// ফিড',feedTitle:'ঘটনা',feedLive:'লাইভ',tagArb:'আরব',tagInfo:'তথ্য',tagNet:'নেট',
+fStarted:'টার্মিনাল চালু · 50 কয়েনের সিড · 7দিন ইতিহাস',fConnecting:'6 এক্সচেঞ্জে সংযোগ হচ্ছে: Binance, Kraken, OKX, Bybit, KuCoin, Gate.io…',fExConnected:'{name}: সংযোগ স্থাপিত · {n} জোড়া · {ms} মি.সে.',fExLost:'{name}: সংযোগ বিচ্ছিন্ন — দাম কনসেনসাস থেকে মডেল হবে',fRetry:'সব এক্সচেঞ্জে পুনঃসংযোগের অনুরোধ',fInterval:'আপডেট ব্যবধান: {n}সে',fPaused:'স্ট্রিম বিরতিতে',fResumed:'স্ট্রিম আবার চালু',fMove:'{sym} প্রতি সাইকেল {pct} · {price}',fArb:'নতুন সুযোগ: {sym} — {buy}-এ কিনুন → {sell}-এ বেচুন · {pct}',fLive:'লাইভ মোড · {n} এক্সচেঞ্জের আসল দাম',
+toastLive:'লাইভ: {n}/6 এক্সচেঞ্জ সংযুক্ত',toastDemo:'সব এক্সচেঞ্জ অনুপলব্ধ — ডেমো-স্ট্রিমে বদলানো হলো',toastCsv:'CSV সংরক্ষিত: 50 কয়েন × 6 এক্সচেঞ্জ, USD',
+fAboutH:'ক্রিপ্টোপালস · টার্মিনাল',fAbout:'বিল্ড ছাড়া একক HTML ফাইল। দাম — Binance, Kraken, OKX, Bybit, KuCoin, Gate.io-এর পাবলিক REST API; কনসেনসাস — উপলব্ধ এক্সচেঞ্জের মধ্যক। নেটওয়ার্ক না পেলে চিহ্নিত সিমুলেটেড স্ট্রিম চলে।',fDiscH:'দাবিত্যাগ',fDisc:'ডেটা দেরিতে আসতে পারে; এটি বিনিয়োগ পরামর্শ নয়। আরবিট্রাজ হিসাব উত্তোলন ফি, নেটওয়ার্ক ও স্লিপেজ ছাড়া আনুমানিক।',fTechH:'প্রযুক্তি',fTech:'₽ রেট — frankfurter.dev (ECB); না পেলে নির্দিষ্ট রেফারেন্স। সেটিংস ও প্রিয় শুধু ব্রাউজারে স্থানীয়ভাবে সংরক্ষিত। 2026 · LIVE top-50',
+chartLabel:'গতি · কনসেনসাস',h24:'24ঘ',d7:'7দি',spreadNone:'তুলনার জন্য যথেষ্ট দাম নেই।',spreadMinMax:'সর্বনিম্ন {min} ({minEx}) · সর্বোচ্চ {max} ({maxEx})',exPricesLabel:'এক্সচেঞ্জ দাম · সেরা কেনা থেকে',noPair:'জোড়া নেই',bestBuy:'সেরা কেনা',bestSell:'সেরা বেচা',toMin:'সর্বনিম্ন থেকে +{x}%',onlyOne:'একমাত্র',
+calcTitle:'লেনদেন ক্যালকুলেটর',amount:'পরিমাণ, $',buy:'কেনা',sell:'বেচা',gross:'মোট লাভ',feesLbl:'ফি (0.10% × 2)',net:'নিট',calcNeed:'অন্তত দুই এক্সচেঞ্জের দাম ও শূন্যের বেশি পরিমাণ দরকার।',calcOk:'স্প্রেড ফি ঢাকে। হিসাবে উত্তোলন, নেটওয়ার্ক ও স্লিপেজ নেই।',calcBad:'স্প্রেড ফি-এর কম — লেনদেন লোকসানি।',
+now:'এখন',openCoin:'{name} খুলুন — এক্সচেঞ্জ তুলনা',favAdd:'প্রিয় {sym}',closeAria:'বন্ধ',drawerAria:'কয়েনের বিবরণ',drSrcConsensus:'কনসেনসাস · উপলব্ধ এক্সচেঞ্জের মধ্যক',sourceIs:'উৎস: {name}'},
+pt:{locale:'pt-BR',units:['tri','bi','mi','mil'],secShort:'s',
+brandA:'CRYPTO',brandB:'PULSE',terminal:'terminal',docTitle:'CryptoPulse — LIVE top-50 cripto · spreads de exchanges',
+navMarket:'Mercado',navArb:'Arbitragem',navEx:'Exchanges',navFeed:'Feed',
+modeLive:'AO VIVO',modeDemo:'DEMO',modeConnect:'CONECTANDO…',
+soundOn:'Som ativado — silenciar',soundOff:'Som silenciado — ativar',toastSoundOn:'Sons de eventos ativados',toastSoundOff:'Som silenciado',langLabel:'Idioma da interface',langSet:'Idioma da interface: {lang}',
+eyebrow:'TERMINAL · TOP-50 · 6 EXCHANGES · AO VIVO',h1a:'O mercado em tempo real.',h1b:'Preços, spreads, arbitragem.',
+sub:'Cotações ao vivo das 50 principais moedas da Binance, Bybit, OKX, Kraken, KuCoin e Gate.io. A diferença de preço entre exchanges é recalculada a cada ciclo — as oportunidades aparecem na hora.',
+stCapL:'Capitalização top-50',stCapS:'total · ao vivo',stVolL:'Volume 24h',stVolS:'todas as moedas',stDomL:'Dominância BTC',stDomS:'no top-50',stSpreadL:'Spread médio',stSpreadS:'entre 6 exchanges',bestL:'Melhor oportunidade agora',searching:'buscando…',bestTitle:'Abrir comparação de exchanges',
+secMarket:'/// MERCADO',marketTitle:'Top-50 criptomoedas',launching:'iniciando…',updAt:'atualizado {time} · ciclo {n}s',paused:'em pausa',
+searchPh:'Buscar: BTC, Ethereum…',searchClear:'Limpar busca',chipAll:'Todas 50',chipFav:'★ Favoritas',chipUp:'Subindo',chipDown:'Caindo',chipArb:'Spread ≥0.3%',
+lblCycle:'Ciclo',lblPrices:'Preços',consensus:'Consenso',pause:'Pausar',resume:'Continuar',refreshNow:'Atualizar agora',exportCsv:'Exportar CSV',nextUpd:'Até a próxima atualização',
+demoA:'Exchanges inacessíveis nesta rede — um ',demoB:'fluxo demo',demoC:' realista foi ativado. Tudo funciona com cotações simuladas; o modo é marcado com honestidade.',reconnect:'Reconectar',
+thCoin:'Moeda',thPrice:'Preço',th24:'24h',th7d:'7 dias',thVol:'Volume 24h',thCap:'Capitalização',thSpread:'Spread exchanges',
+emptyText:'Nada encontrado. Tente outra busca ou redefina os filtros.',resetFilters:'Redefinir filtros',shown:'Mostrando {n} de {total}',rowHintA:'Clique na linha — ',rowHintB:'comparação de preços por exchange',rowHintC:' e calculadora de arbitragem',
+secArb:'/// ARBITRAGEM',arbTitle:'Oportunidades',top6:'top-6',feeNote:'Spread = (máx − mín) / mín. «Líquido» desconta taxas taker 0,10% × 2. Transferências, rede e profundidade não incluídas.',belowFees:'abaixo das taxas ({x})',arbWaiting:'Aguardando cotações de pelo menos duas exchanges…',
+secEx:'/// EXCHANGES',exTitle:'Fontes',sixApi:'6 APIs',tickHeavy:'tick 30s',tickLight:'a cada ciclo',ms:'ms',pairs:'{n}/50 pares',simWord:'simulação',connecting:'conectando',exLegendB:' — exchange indisponível: o preço é modelado a partir do consenso com viés próprio. APIs leves a cada ciclo; tickers completos a cada 30s.',reconnectAll:'Reconectar todas',pillLive:'LIVE',pillSim:'SIM',
+secFeed:'/// FEED',feedTitle:'Eventos',feedLive:'ao vivo',tagArb:'ARB',tagInfo:'INFO',tagNet:'REDE',
+fStarted:'Terminal iniciado · seed de 50 moedas · histórico 7d',fConnecting:'Conectando a 6 exchanges: Binance, Kraken, OKX, Bybit, KuCoin, Gate.io…',fExConnected:'{name}: conectado · {n} pares · {ms} ms',fExLost:'{name}: conexão perdida — preços modelados pelo consenso',fRetry:'Reconexão solicitada a todas as exchanges',fInterval:'Intervalo de atualização: {n}s',fPaused:'Fluxo pausado',fResumed:'Fluxo retomado',fMove:'{sym} {pct} por ciclo · {price}',fArb:'Nova oportunidade: {sym} — comprar {buy} → vender {sell} · {pct}',fLive:'Modo LIVE · cotações reais de {n} exchanges',
+toastLive:'LIVE: {n} de 6 exchanges conectadas',toastDemo:'Todas as exchanges indisponíveis — mudado para fluxo demo',toastCsv:'CSV salvo: 50 moedas × 6 exchanges, USD',
+fAboutH:'CRYPTOPULSE · terminal',fAbout:'Um único arquivo HTML sem build. Cotações — APIs REST públicas da Binance, Kraken, OKX, Bybit, KuCoin e Gate.io; consenso — mediana das exchanges disponíveis. Sem rede, entra um fluxo simulado claramente marcado.',fDiscH:'Aviso',fDisc:'Os dados podem atrasar e não são recomendação de investimento. Os cálculos de arbitragem são estimativas sem taxas de saque, rede e slippage.',fTechH:'Técnica',fTech:'Câmbio ₽ — frankfurter.dev (BCE); indisponível, usa referência fixa. Configurações e favoritos ficam locais no navegador. 2026 · LIVE top-50',
+chartLabel:'Evolução · consenso',h24:'24h',d7:'7d',spreadNone:'Cotações insuficientes para comparar exchanges.',spreadMinMax:'mín {min} ({minEx}) · máx {max} ({maxEx})',exPricesLabel:'Preços por exchange · da melhor compra',noPair:'SEM PAR',bestBuy:'MELHOR COMPRA',bestSell:'MELHOR VENDA',toMin:'+{x}% vs mín',onlyOne:'única',
+calcTitle:'Calculadora de operação',amount:'Valor, $',buy:'Compra',sell:'Venda',gross:'Lucro bruto',feesLbl:'Taxas (0,10% × 2)',net:'Líquido',calcNeed:'São necessárias cotações de pelo menos duas exchanges e valor maior que zero.',calcOk:'o spread cobre as taxas. Estimativa sem saques, rede e slippage.',calcBad:'o spread é menor que as taxas — a operação dá prejuízo.',
+now:'agora',openCoin:'Abrir {name} — comparação por exchange',favAdd:'Favorita {sym}',closeAria:'Fechar',drawerAria:'Detalhes da moeda',drSrcConsensus:'consenso · mediana das exchanges disponíveis',sourceIs:'fonte: {name}'},
+ru:{locale:'ru-RU',units:['трлн','млрд','млн','тыс'],secShort:'с',
+brandA:'КРИПТО',brandB:'ПУЛЬС',terminal:'terminal',docTitle:'КриптоПульс — LIVE топ-50 криптовалют · спреды бирж',
+navMarket:'Рынок',navArb:'Арбитраж',navEx:'Биржи',navFeed:'Лента',
+modeLive:'LIVE',modeDemo:'ДЕМО-ПОТОК',modeConnect:'СВЯЗЬ…',
+soundOn:'Звук включён — выключить',soundOff:'Звук выключен — включить',toastSoundOn:'Звуковые сигналы включены',toastSoundOff:'Звук выключен',langLabel:'Язык интерфейса',langSet:'Язык интерфейса: {lang}',
+eyebrow:'ТЕРМИНАЛ · ТОП-50 · 6 БИРЖ · LIVE',h1a:'Рынок в реальном времени.',h1b:'Курсы, спреды, арбитраж.',
+sub:'Живые котировки топ-50 монет с Binance, Bybit, OKX, Kraken, KuCoin и Gate.io. Разница курса между биржами пересчитывается каждый цикл — возможности видны сразу.',
+stCapL:'Капитализация топ-50',stCapS:'суммарно, live',stVolL:'Объём торгов 24ч',stVolS:'по всем монетам',stDomL:'Доминация BTC',stDomS:'в топ-50',stSpreadL:'Средний спред',stSpreadS:'между 6 биржами',bestL:'Лучшая возможность сейчас',searching:'поиск…',bestTitle:'Открыть сравнение по биржам',
+secMarket:'/// РЫНОК',marketTitle:'Топ-50 криптовалют',launching:'запуск…',updAt:'обновлено {time} · цикл {n}с',paused:'на паузе',
+searchPh:'Поиск: BTC, Ethereum…',searchClear:'Очистить поиск',chipAll:'Все 50',chipFav:'★ Избранное',chipUp:'Растущие',chipDown:'Падающие',chipArb:'Спред ≥0.3%',
+lblCycle:'Цикл',lblPrices:'Цены',consensus:'Консенсус',pause:'Пауза',resume:'Продолжить',refreshNow:'Обновить сейчас',exportCsv:'Экспорт CSV',nextUpd:'До следующего обновления',
+demoA:'Биржи недоступны из текущей сети — включён реалистичный ',demoB:'демо-поток',demoC:'. Все механики работают на симулированных котировках, режим помечен честно.',reconnect:'Переподключиться',
+thCoin:'Монета',thPrice:'Цена',th24:'24ч',th7d:'7 дней',thVol:'Объём 24ч',thCap:'Капитализация',thSpread:'Спред бирж',
+emptyText:'Ничего не найдено. Попробуйте другой запрос или сбросьте фильтры.',resetFilters:'Сбросить фильтры',shown:'Показано {n} из {total}',rowHintA:'Клик по строке — ',rowHintB:'сравнение цен по биржам',rowHintC:' и калькулятор арбитража',
+secArb:'/// АРБИТРАЖ',arbTitle:'Возможности',top6:'топ-6',feeNote:'Спред = (макс − мин) / мин. «Чистыми» — за вычетом комиссий тейкера 0,10% × 2. Переводы, сеть и глубина стакана не учитываются.',belowFees:'ниже комиссий ({x})',arbWaiting:'Ожидание котировок минимум с двух бирж…',
+secEx:'/// БИРЖИ',exTitle:'Источники',sixApi:'6 API',tickHeavy:'тик 30с',tickLight:'тик цикл',ms:'мс',pairs:'{n}/50 пар',simWord:'симуляция',connecting:'подключение',exLegendB:' — биржа недоступна: цена моделируется от консенсуса с индивидуальным смещением. Лёгкие API опрашиваются каждый цикл, полные стакеры — раз в 30с.',reconnectAll:'Переподключить все',pillLive:'LIVE',pillSim:'СИМ',
+secFeed:'/// ЛЕНТА',feedTitle:'События',feedLive:'live',tagArb:'АРБ',tagInfo:'ИНФО',tagNet:'СЕТЬ',
+fStarted:'Терминал запущен · загружен сид 50 монет · 7д истории',fConnecting:'Подключение к 6 биржам: Binance, Kraken, OKX, Bybit, KuCoin, Gate.io…',fExConnected:'{name}: подключение установлено · {n} пар · {ms} мс',fExLost:'{name}: соединение потеряно — цены моделируются от консенсуса',fRetry:'Запрошено переподключение ко всем биржам',fInterval:'Интервал обновления: {n}с',fPaused:'Поток поставлен на паузу',fResumed:'Поток возобновлён',fMove:'{sym} {pct} за цикл · {price}',fArb:'Новая возможность: {sym} — купить {buy} → продать {sell} · {pct}',fLive:'Режим LIVE · реальные котировки {n} бирж',
+toastLive:'LIVE: подключено бирж — {n} из 6',toastDemo:'Все биржи недоступны — переключено на демо-поток',toastCsv:'CSV сохранён: 50 монет × 6 бирж, USD',
+fAboutH:'КРИПТОПУЛЬС · терминал',fAbout:'Единый HTML-файл без сборки. Котировки — публичные REST API Binance, Kraken, OKX, Bybit, KuCoin и Gate.io; консенсус — медиана доступных бирж. При недоступности сети включается помеченный симулированный поток.',fDiscH:'Дисклеймер',fDisc:'Данные могут задерживаться и не являются инвестиционной рекомендацией. Арбитражные расчёты — оценка без учёта комиссий вывода, сети и проскальзывания.',fTechH:'Техника',fTech:'Курс ₽ — frankfurter.dev (ЕЦБ), при недоступности — фиксированный ориентир. Настройки и избранное хранятся локально в браузере. 2026 · LIVE top-50',
+chartLabel:'Динамика · консенсус',h24:'24ч',d7:'7д',spreadNone:'Недостаточно котировок для сравнения бирж.',spreadMinMax:'мин {min} ({minEx}) · макс {max} ({maxEx})',exPricesLabel:'Цены по биржам · от лучшей покупки',noPair:'НЕТ ПАРЫ',bestBuy:'ЛУЧШАЯ ПОКУПКА',bestSell:'ЛУЧШАЯ ПРОДАЖА',toMin:'+{x}% к мин',onlyOne:'единственная',
+calcTitle:'Калькулятор сделки',amount:'Сумма, $',buy:'Покупка',sell:'Продажа',gross:'Валовая прибыль',feesLbl:'Комиссии (0,10% × 2)',net:'Чистыми',calcNeed:'Нужны котировки минимум с двух бирж и сумма сделки больше нуля.',calcOk:'спред покрывает комиссии. Оценка без учёта вывода, сети и проскальзывания.',calcBad:'спред меньше комиссий — такая сделка убыточна.',
+now:'сейчас',openCoin:'Открыть {name} — сравнение по биржам',favAdd:'Избранное {sym}',closeAria:'Закрыть',drawerAria:'Детали монеты',drSrcConsensus:'консенсус · медиана доступных бирж',sourceIs:'источник: {name}'},
+id:{locale:'id-ID',units:['T','M','jt','rb'],secShort:'dtk',
+brandA:'CRYPTO',brandB:'PULSE',terminal:'terminal',docTitle:'CryptoPulse — LIVE top-50 kripto · spread bursa',
+navMarket:'Pasar',navArb:'Arbitrase',navEx:'Bursa',navFeed:'Feed',
+modeLive:'LIVE',modeDemo:'DEMO',modeConnect:'MENGHUBUNGKAN…',
+soundOn:'Suara aktif — bisukan',soundOff:'Suara bisu — aktifkan',toastSoundOn:'Suara peristiwa aktif',toastSoundOff:'Suara dibisukan',langLabel:'Bahasa antarmuka',langSet:'Bahasa antarmuka: {lang}',
+eyebrow:'TERMINAL · TOP-50 · 6 BURSA · LIVE',h1a:'Pasar secara real-time.',h1b:'Harga, spread, arbitrase.',
+sub:'Kuotasi live 50 koin teratas dari Binance, Bybit, OKX, Kraken, KuCoin, dan Gate.io. Selisih harga antar bursa dihitung ulang tiap siklus — peluang langsung terlihat.',
+stCapL:'Kapitalisasi top-50',stCapS:'total · live',stVolL:'Volume 24j',stVolS:'semua koin',stDomL:'Dominasi BTC',stDomS:'di top-50',stSpreadL:'Spread rata-rata',stSpreadS:'antar 6 bursa',bestL:'Peluang terbaik saat ini',searching:'mencari…',bestTitle:'Buka perbandingan bursa',
+secMarket:'/// PASAR',marketTitle:'50 kripto teratas',launching:'memulai…',updAt:'diperbarui {time} · siklus {n}dtk',paused:'dijeda',
+searchPh:'Cari: BTC, Ethereum…',searchClear:'Hapus pencarian',chipAll:'Semua 50',chipFav:'★ Favorit',chipUp:'Naik',chipDown:'Turun',chipArb:'Spread ≥0.3%',
+lblCycle:'Siklus',lblPrices:'Sumber harga',consensus:'Konsensus',pause:'Jeda',resume:'Lanjutkan',refreshNow:'Perbarui sekarang',exportCsv:'Ekspor CSV',nextUpd:'Menuju pembaruan berikutnya',
+demoA:'Bursa tidak dapat diakses dari jaringan ini — ',demoB:'aliran demo',demoC:' realistis diaktifkan. Semua fitur berjalan pada kuotasi simulasi; mode ditandai dengan jelas.',reconnect:'Hubungkan ulang',
+thCoin:'Koin',thPrice:'Harga',th24:'24j',th7d:'7 hari',thVol:'Volume 24j',thCap:'Kapitalisasi',thSpread:'Spread bursa',
+emptyText:'Tidak ada hasil. Coba kata kunci lain atau atur ulang filter.',resetFilters:'Atur ulang filter',shown:'Menampilkan {n} dari {total}',rowHintA:'Klik baris — ',rowHintB:'perbandingan harga antar bursa',rowHintC:' dan kalkulator arbitrase',
+secArb:'/// ARBITRASE',arbTitle:'Peluang',top6:'top-6',feeNote:'Spread = (maks − min) / min. «Bersih» sudah dikurangi fee taker 0,10% × 2. Transfer, jaringan, dan kedalaman tidak dihitung.',belowFees:'di bawah fee ({x})',arbWaiting:'Menunggu kuotasi dari minimal dua bursa…',
+secEx:'/// BURSA',exTitle:'Sumber',sixApi:'6 API',tickHeavy:'tik 30dtk',tickLight:'tiap siklus',ms:'mdtk',pairs:'{n}/50 pasang',simWord:'simulasi',connecting:'menghubungkan',exLegendB:' — bursa tidak tersedia: harga dimodelkan dari konsensus dengan bias tersendiri. API ringan dipanggil tiap siklus, ticker penuh tiap 30dtk.',reconnectAll:'Hubungkan semua',pillLive:'LIVE',pillSim:'SIM',
+secFeed:'/// FEED',feedTitle:'Peristiwa',feedLive:'live',tagArb:'ARB',tagInfo:'INFO',tagNet:'NET',
+fStarted:'Terminal dimulai · seed 50 koin · riwayat 7 hari',fConnecting:'Menghubungkan ke 6 bursa: Binance, Kraken, OKX, Bybit, KuCoin, Gate.io…',fExConnected:'{name}: terhubung · {n} pasang · {ms} mdtk',fExLost:'{name}: koneksi terputus — harga dimodelkan dari konsensus',fRetry:'Permintaan koneksi ulang ke semua bursa',fInterval:'Interval pembaruan: {n}dtk',fPaused:'Aliran dijeda',fResumed:'Aliran dilanjutkan',fMove:'{sym} {pct} per siklus · {price}',fArb:'Peluang baru: {sym} — beli {buy} → jual {sell} · {pct}',fLive:'Mode LIVE · kuotasi nyata dari {n} bursa',
+toastLive:'LIVE: {n} dari 6 bursa terhubung',toastDemo:'Semua bursa tidak tersedia — beralih ke aliran demo',toastCsv:'CSV tersimpan: 50 koin × 6 bursa, USD',
+fAboutH:'CRYPTOPULSE · terminal',fAbout:'Satu file HTML tanpa build. Kuotasi — REST API publik Binance, Kraken, OKX, Bybit, KuCoin, Gate.io; konsensus — median bursa yang tersedia. Saat jaringan gagal, aliran simulasi yang ditandai aktif.',fDiscH:'Penafian',fDisc:'Data dapat tertunda dan bukan nasihat investasi. Perhitungan arbitrase adalah estimasi tanpa fee penarikan, jaringan, dan slippage.',fTechH:'Teknis',fTech:'Kurs ₽ — frankfurter.dev (ECB); jika gagal dipakai acuan tetap. Pengaturan & favorit disimpan lokal di browser. 2026 · LIVE top-50',
+chartLabel:'Pergerakan · konsensus',h24:'24j',d7:'7h',spreadNone:'Kuotasi tidak cukup untuk membandingkan bursa.',spreadMinMax:'min {min} ({minEx}) · maks {max} ({maxEx})',exPricesLabel:'Harga per bursa · dari pembelian terbaik',noPair:'TAK ADA',bestBuy:'BELI TERBAIK',bestSell:'JUAL TERBAIK',toMin:'+{x}% vs min',onlyOne:'satu-satunya',
+calcTitle:'Kalkulator transaksi',amount:'Jumlah, $',buy:'Beli',sell:'Jual',gross:'Laba kotor',feesLbl:'Fee (0,10% × 2)',net:'Bersih',calcNeed:'Perlu kuotasi dari minimal dua bursa dan jumlah di atas nol.',calcOk:'spread menutup fee. Estimasi tanpa penarikan, jaringan, dan slippage.',calcBad:'spread lebih kecil dari fee — transaksi rugi.',
+now:'sekarang',openCoin:'Buka {name} — perbandingan bursa',favAdd:'Favorit {sym}',closeAria:'Tutup',drawerAria:'Detail koin',drSrcConsensus:'konsensus · median bursa yang tersedia',sourceIs:'sumber: {name}'}
+};
+const LANGS=[
+ {code:'en',flag:'🇬🇧',native:'English',en:'English'},
+ {code:'zh',flag:'🇨🇳',native:'中文',en:'Chinese'},
+ {code:'hi',flag:'🇮🇳',native:'हिन्दी',en:'Hindi'},
+ {code:'es',flag:'🇪🇸',native:'Español',en:'Spanish'},
+ {code:'fr',flag:'🇫🇷',native:'Français',en:'French'},
+ {code:'ar',flag:'🇸🇦',native:'العربية',en:'Arabic · RTL'},
+ {code:'bn',flag:'🇧🇩',native:'বাংলা',en:'Bengali'},
+ {code:'pt',flag:'🇧🇷',native:'Português',en:'Portuguese'},
+ {code:'ru',flag:'🇷🇺',native:'Русский',en:'Russian'},
+ {code:'id',flag:'🇮🇩',native:'Bahasa Indonesia',en:'Indonesian'}];
+let L='ru';
+function t(key,vars){let s=(I18N[L]&&I18N[L][key]!=null)?I18N[L][key]:(I18N.en[key]!=null?I18N.en[key]:key);
+ if(typeof s!=='string')return s;
+ if(vars)s=s.replace(/\{(\w+)\}/g,(m,k)=>vars[k]!=null?vars[k]:m);
+ return s;}
+
+/* ================= helpers ================= */
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function gauss(){let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);}
+let NFC={};
+function nf(d){const k=L+':'+d;if(NFC[k])return NFC[k];
+ let f;try{f=new Intl.NumberFormat(I18N[L].locale,{minimumFractionDigits:d,maximumFractionDigits:d});}
+ catch(e){f=new Intl.NumberFormat('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});}
+ NFC[k]=f;return f;}
+function priceDec(p){if(p>=2)return 2;if(p>=0.5)return 4;if(p>=0.01)return 4;if(p>=0.0001)return 6;return clamp(Math.ceil(-Math.log10(p))+3,8,10);}
+const S={interval:5,cur:'usd',src:'consensus',sound:true,rate:91.4,favs:new Set(),lang:null};
+try{const st=JSON.parse(localStorage.getItem('cp_settings')||'{}');
+ if([2,5,10,30].includes(st.interval))S.interval=st.interval;
+ if(st.cur==='rub')S.cur='rub';if(typeof st.src==='string')S.src=st.src;
+ if(st.sound===false)S.sound=false;if(Array.isArray(st.favs))S.favs=new Set(st.favs);
+ if(I18N[st.lang])S.lang=st.lang;
+}catch(e){}
+function save(){try{localStorage.setItem('cp_settings',JSON.stringify({interval:S.interval,cur:S.cur,src:S.src,sound:S.sound,favs:[...S.favs],lang:L}));}catch(e){}}
+(function detectLang(){
+ if(S.lang){L=S.lang;return;}
+ const navs=navigator.languages||[navigator.language||'ru'];
+ for(const n of navs){const p=String(n||'').slice(0,2).toLowerCase();if(I18N[p]){L=p;return;}}
+ L='ru';})();
+function fmtMoney(usd){const rub=S.cur==='rub';const v=usd*(rub?S.rate:1);let d=priceDec(usd);
+ if(usd>=2){if(v>=10000)d=0;else if(v>=1000)d=Math.min(d,2);}
+ const s=nf(d).format(v);return rub?s+' ₽':'$'+s;}
+function fmtCompact(usd){const rub=S.cur==='rub';const v=usd*(rub?S.rate:1);const pre=rub?'':'$',suf=rub?' ₽':'';
+ const U=I18N[L].units,K=[1e12,1e9,1e6,1e3];
+ for(let i=0;i<4;i++){if(v>=K[i])return pre+nf(v/K[i]>=100?1:2).format(v/K[i])+' '+U[i]+suf;}
+ return pre+nf(0).format(v)+suf;}
+const fmtPct=x=>(x>0?'+':'')+nf(2).format(x)+'%';
+const fmtAgo=ms=>{const s=Math.max(0,Math.round(ms/1000));const u=t('secShort');return s<60?s+u:Math.floor(s/60)+'m '+(s%60)+u;};
+const clockStr=()=>{try{return new Date().toLocaleTimeString(I18N[L].locale);}catch(e){return new Date().toLocaleTimeString();}};
+function tw(el,to,fmt){const from=(el._v==null)?to:el._v;el._v=to;if(el._raf)cancelAnimationFrame(el._raf);
+ const t0=performance.now(),dur=600;
+ const step=tt=>{const k=clamp((tt-t0)/dur,0,1),e=1-Math.pow(1-k,3);el.textContent=fmt(from+(to-from)*e);if(k<1)el._raf=requestAnimationFrame(step);};
+ el._raf=requestAnimationFrame(step);}
+
+/* ================= монеты ================= */
+const VOLK=[0.00005,0.0007,0.0016,0.0032],SPREADK=[0.0004,0.0012,0.0025,0.006];
+const SEED=[
+['BTC','Bitcoin','Биткоин',96850,19.8e6,'#F7931A','btc',1,1.9],
+['ETH','Ethereum','Эфириум',3418,120.4e6,'#627EEA','eth',1,2.6],
+['XRP','XRP','Рипл',2.29,57.6e9,'#38BDF8','xrp',2,-1.4],
+['USDT','Tether','Тезер',1.0002,138e9,'#26A17B','usdt',0,0.01],
+['BNB','BNB','',689,145.9e6,'#F3BA2F','bnb',2,0.8],
+['SOL','Solana','Солана',187.4,476e6,'#9945FF','sol',2,4.1],
+['USDC','USD Coin','',0.9999,42e9,'#2775CA','$',0,-0.01],
+['DOGE','Dogecoin','Догикоин',0.312,147e9,'#C2A633','Ð',3,-2.8],
+['ADA','Cardano','Кардано',0.874,35.6e9,'#3468D1','ada',2,1.2],
+['TRX','TRON','Трон',0.262,86.5e9,'#EF0027','trx',2,0.5],
+['LINK','Chainlink','',22.85,626e6,'#2A5ADA','L',2,3.4],
+['AVAX','Avalanche','',38.6,410e6,'#E84142','A',2,-3.1],
+['XLM','Stellar','',0.418,30.2e9,'#8FA3C8','X',2,-0.9],
+['TON','Toncoin','Тонкоин',5.42,2.54e9,'#0098EA','T',2,1.6],
+['SUI','Sui','',4.31,2.9e9,'#4DA2FF','S',2,6.2],
+['SHIB','Shiba Inu','',0.0000221,589e12,'#FFA409','SH',3,-4.2],
+['HBAR','Hedera','',0.287,38e9,'#9AA7C7','H',2,2.1],
+['DOT','Polkadot','',7.12,1.52e9,'#E6007A','dot',2,-1.8],
+['BCH','Bitcoin Cash','',452,19.8e6,'#8DC351','B',2,0.7],
+['LTC','Litecoin','Лайткоин',108.5,75.4e6,'#B7C0D8','Ł',2,1.1],
+['UNI','Uniswap','',13.4,600e6,'#FF007A','U',2,5.3],
+['PEPE','Pepe','',0.0000182,420e12,'#5BBF4E','P',3,8.9],
+['NEAR','NEAR Protocol','',5.63,1.16e9,'#00EC97','N',2,-2.2],
+['APT','Aptos','',9.18,560e6,'#4DE1C1','A',2,1.4],
+['ICP','Internet Computer','',11.2,475e6,'#F0508C','I',2,-0.6],
+['ETC','Ethereum Classic','',27.4,150e6,'#43C463','E',2,0.9],
+['XMR','Monero','Монеро',158,18.4e6,'#F26822','M',2,2.4],
+['RENDER','Render','',7.85,518e6,'#FF7A59','R',2,7.1],
+['ATOM','Cosmos','',6.94,390e6,'#8E93B8','A',2,-1.2],
+['FIL','Filecoin','',5.21,620e6,'#0090FF','F',2,0.4],
+['ARB','Arbitrum','',0.812,4.3e9,'#28A0F0','A',2,-3.6],
+['VET','VeChain','',0.0462,81e9,'#35C4F0','V',2,1.8],
+['ALGO','Algorand','',0.335,8.3e9,'#C3CADF','A',2,-0.4],
+['OP','Optimism','',1.92,1.35e9,'#FF0420','O',2,4.6],
+['INJ','Injective','',24.6,98e6,'#22D3EE','I',2,3.2],
+['FET','Fetch.ai','',1.48,2.4e9,'#5C6CFA','F',2,6.8],
+['GRT','The Graph','',0.231,9.6e9,'#6747ED','G',2,-2.5],
+['SEI','Sei','',0.428,4.2e9,'#EF6A5A','S',2,2.9],
+['BONK','Bonk','',0.0000295,77e12,'#FFB84D','B',3,11.4],
+['TIA','Celestia','',5.87,480e6,'#7B2BF9','T',2,-5.1],
+['WIF','dogwifhat','',2.14,999e6,'#D9A066','W',3,9.6],
+['STX','Stacks','',1.86,1.5e9,'#FC6432','S',2,1.3],
+['IMX','Immutable','',1.42,1.6e9,'#19C6B7','I',2,-1.9],
+['AAVE','Aave','',328,15e6,'#B6509E','A',2,2.7],
+['MKR','Maker','',1485,0.88e6,'#1AAB9B','M',2,0.6],
+['RUNE','THORChain','',5.12,340e6,'#2EE8A5','R',2,-4.4],
+['FLOKI','Floki','',0.000187,9.6e12,'#E8C547','F',3,7.7],
+['JUP','Jupiter','',0.914,1.35e9,'#A3E635','J',2,3.8],
+['SAND','The Sandbox','',0.512,2.4e9,'#00ADEF','S',2,-2.1],
+['MANA','Decentraland','',0.486,1.9e9,'#FF2D55','M',2,-0.8]];
+function listed(c,ex){if(c.sym==='XMR')return ex==='kraken'||ex==='gate';if(c.sym==='USDT')return ex==='kraken';return true;}
+const GLYPHS={
+ btc:'<svg viewBox="0 0 24 24" fill="currentColor"><text x="12" y="17.5" text-anchor="middle" font-size="15" font-weight="800" font-family="Inter,sans-serif">B</text><rect x="9" y="2.5" width="1.8" height="3"/><rect x="13" y="2.5" width="1.8" height="3"/><rect x="9" y="18.5" width="1.8" height="3"/><rect x="13" y="18.5" width="1.8" height="3"/></svg>',
+ usdt:'<svg viewBox="0 0 24 24" fill="currentColor"><text x="12" y="18.5" text-anchor="middle" font-size="14" font-weight="800" font-family="Inter,sans-serif">T</text><rect x="5.5" y="4" width="13" height="2"/><rect x="10.9" y="4" width="2.2" height="5"/></svg>',
+ eth:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l6.5 10.2L12 16.4 5.5 12.2z"/><path d="M12 17.6l6.5-3.9L12 22l-6.5-8.3z" opacity=".65"/></svg>',
+ xrp:'<svg viewBox="0 0 24 24"><path d="M5.5 6c3.6 3.7 9.4 3.7 13 0M5.5 18c3.6-3.7 9.4-3.7 13 0" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>',
+ bnb:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.2l3 3-3 3-3-3zM5.6 9.6l3 3-3 3-3-3zM18.4 9.6l3 3-3 3-3-3zM12 9.6l3 3-3 3-3-3zM12 16l3 3-3 3-3-3z"/></svg>',
+ sol:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.2 5.5h12.4l-2.4 2.6H3.8zM3.8 10.7h12.4l2.4 2.6H6.2zM6.2 15.9h12.4l-2.4 2.6H3.8z"/></svg>',
+ ada:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="2.2"/><circle cx="12" cy="4.5" r="1.3"/><circle cx="12" cy="19.5" r="1.3"/><circle cx="5.5" cy="8.2" r="1.3"/><circle cx="18.5" cy="8.2" r="1.3"/><circle cx="5.5" cy="15.8" r="1.3"/><circle cx="18.5" cy="15.8" r="1.3"/></svg>',
+ trx:'<svg viewBox="0 0 24 24"><path d="M4 5.5l16 2.8-8.6 12.2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 5.5l7.4 6.5 8.6-3.7M11.4 12l.2 8.5" stroke="currentColor" stroke-width="1.1" fill="none" opacity=".7"/></svg>',
+ dot:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="4.6"/></svg>'};
+function iconHTML(c,cls){const g=GLYPHS[c.glyph];const inner=g||('<span>'+c.glyph+'</span>');
+ return '<span class="cicon '+(cls||'')+'" style="background:'+c.color+'22;border-color:'+c.color+'55;color:'+c.color+'">'+inner+'</span>';}
+
+/* ================= fetchers ================= */
+async function fetchJSON(url,timeout=8000){const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),timeout);
+ try{const r=await fetch(url,{signal:ctl.signal,mode:'cors'});if(!r.ok)throw new Error('http');return await r.json();}
+ finally{clearTimeout(to);}}
+async function fetchBinance(){const syms=COINS.filter(c=>listed(c,'binance')).map(c=>c.sym+'USDT');
+ const j=await fetchJSON('https://api.binance.com/api/v3/ticker/24hr?symbols='+encodeURIComponent(JSON.stringify(syms)));
+ if(!Array.isArray(j))throw new Error('fmt');const m={};
+ for(const q of j){if(q.symbol&&q.symbol.endsWith('USDT'))m[q.symbol.slice(0,-4)]={p:+q.lastPrice,chg:+q.priceChangePercent,vol:+q.quoteVolume};}
+ return m;}
+const krPair=c=>(c.sym==='BTC'?'XBT':c.sym==='DOGE'?'XDG':c.sym)+'USD';
+async function fetchKraken(){const pairs=COINS.filter(c=>listed(c,'kraken')).map(krPair).join(',');
+ const j=await fetchJSON('https://api.kraken.com/0/public/Ticker?pair='+pairs);
+ if(!j||!j.result||(j.error&&j.error.length))throw new Error('fmt');
+ const norm={};for(const k in j.result){norm[k.replace(/^X([A-Z]{3,4})ZUSD$/,'$1USD').replace(/ZUSD$/,'USD')]=j.result[k];}
+ const m={};for(const c of COINS){const r=norm[krPair(c)];if(r&&r.c){const p=+r.c[0],o=+r.o;
+  m[c.sym]={p,chg:o>0?(p-o)/o*100:NaN,vol:(+r.v[1])*p};}}
+ return m;}
+async function fetchOKX(){const j=await fetchJSON('https://www.okx.com/api/v5/market/tickers?instType=SPOT');
+ if(!j||!Array.isArray(j.data))throw new Error('fmt');const m={};
+ for(const q of j.data){if(q.instId&&q.instId.endsWith('-USDT')){const p=+q.last,o=+q.open24h;
+  m[q.instId.slice(0,-5)]={p,chg:o>0?(p-o)/o*100:NaN,vol:+q.volCcy24h};}}
+ return m;}
+async function fetchBybit(){const j=await fetchJSON('https://api.bybit.com/v5/market/tickers?category=spot');
+ const l=j&&j.result&&j.result.list;if(!Array.isArray(l))throw new Error('fmt');const m={};
+ for(const q of l){if(q.symbol&&q.symbol.endsWith('USDT'))m[q.symbol.slice(0,-4)]={p:+q.lastPrice,chg:+q.price24hPcnt*100,vol:+q.turnover24h};}
+ return m;}
+async function fetchKuCoin(){const j=await fetchJSON('https://api.kucoin.com/api/v1/market/allTickers');
+ const l=j&&j.data&&j.data.ticker;if(!Array.isArray(l))throw new Error('fmt');const m={};
+ for(const q of l){if(q.symbol&&q.symbol.endsWith('-USDT'))m[q.symbol.slice(0,-5)]={p:+q.last,chg:+q.changeRate*100,vol:+q.volValue};}
+ return m;}
+async function fetchGate(){const j=await fetchJSON('https://api.gateio.ws/api/v4/spot/tickers');
+ if(!Array.isArray(j))throw new Error('fmt');const m={};
+ for(const q of j){if(q.currency_pair&&q.currency_pair.endsWith('_USDT'))m[q.currency_pair.slice(0,-5)]={p:+q.last,chg:+q.change_percentage,vol:+q.quote_volume};}
+ return m;}
+const EXS=[
+ {id:'binance',name:'Binance',color:'#F3BA2F',letter:'B',heavy:false,fn:fetchBinance},
+ {id:'kraken',name:'Kraken',color:'#7B61FF',letter:'K',heavy:false,fn:fetchKraken},
+ {id:'okx',name:'OKX',color:'#E8ECF8',letter:'O',heavy:true,fn:fetchOKX},
+ {id:'bybit',name:'Bybit',color:'#FF7A2F',letter:'By',heavy:true,fn:fetchBybit},
+ {id:'kucoin',name:'KuCoin',color:'#24AE8F',letter:'Kc',heavy:true,fn:fetchKuCoin},
+ {id:'gate',name:'Gate.io',color:'#4C8DFF',letter:'G',heavy:true,fn:fetchGate}];
+EXS.forEach(e=>{e.status='wait';e.loading=false;e.fails=0;e.nextTry=0;e.lat=0;e.last=0;e.cov=0;});
+const PRIO=EXS.map(e=>e.id);
+const exById={};EXS.forEach(e=>exById[e.id]=e);
+
+/* ================= состояние монет ================= */
+const NOW0=Date.now();
+const COINS=SEED.map((s,i)=>{
+ const c={id:s[0].toLowerCase(),sym:s[0],name:s[1],ru:s[2],base:s[3],supply:s[4],color:s[5],glyph:s[6],tier:s[7],
+  volK:VOLK[s[7]],spreadK:SPREADK[s[7]],chg:s[8],simMid:s[3],mid:s[3],prevMid:s[3],cap:s[3]*s[4],
+  vol24:s[3]*s[4]*(s[7]===0?0.4:(0.04+((i*7)%9)*0.014)*(s[7]===3?1.8:1)),
+  px:{},bias:{},hist:[],rank:i+1,spread:null,minQ:null,maxQ:null,tickPct:0,metaPrio:null,metaT:0,volPrio:null,volT:0,lastMoveFeed:0,lastArbFeed:0};
+ EXS.forEach(e=>{c.bias[e.id]=(Math.random()*2-1)*c.spreadK;c.px[e.id]=null;});
+ const N=336,start=c.base/(1+c.chg/100*3.2);let p=start;const drift=Math.pow(c.base/start,1/N)-1;
+ for(let k=0;k<N;k++){p*=1+drift+gauss()*c.volK*5;c.hist.push({t:NOW0-(N-1-k)*18e5,p});}
+ c.hist[N-1].p=c.base;
+ return c;});
+const coinById={};COINS.forEach(c=>coinById[c.id]=c);
+const BTC=coinById.btc;
+
+/* ================= DOM ================= */
+const D={};
+['modeBadge','modeTxt','sndBtn','sndIco','tapeTrack','stCap','stVol','stDom','stSpread','bestCard','stBest','stBestSub','updInfo',
+ 'searchInp','searchClr','chips','intSel','srcSel','curSeg','pauseBtn','pauseIco','pauseLbl','refreshBtn','csvBtn','ringFg','ringTxt',
+ 'demoBanner','retryBtn','tbody','empty','emptyReset','countLbl','srcLbl','arbList','exList','exRetry','feedList','scrim','drawer',
+ 'drClose','drIcon','drName','drSym','drRank','drFav','drPrice','drChg','drSrc','drTf','drChart','drSpread','drSpreadSub','drEx',
+ 'amtInp','pcBuyEx','pcBuy','pcSellEx','pcSell','pcGross','pcFees','pcNet','pcNote','toasts','langWrap','langBtn','langFlag','langCode','langMenu'].forEach(k=>D[k]=$(k));
+
+/* ================= звук ================= */
+let AC=null,master=null;
+function ac(){if(!S.sound)return null;
+ if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=.14;master.connect(AC.destination);}catch(e){S.sound=false;return null;}}
+ if(AC.state==='suspended')AC.resume().catch(()=>{});
+ return AC;}
+function blip(f,d,type,g,when){const c=ac();if(!c||c.state!=='running')return;
+ try{const tt=c.currentTime+(when||0);const o=c.createOscillator(),gn=c.createGain();
+ o.type=type||'sine';o.frequency.value=f;gn.gain.setValueAtTime(0,tt);gn.gain.linearRampToValueAtTime(g||.35,tt+.01);
+ gn.gain.exponentialRampToValueAtTime(.001,tt+d);o.connect(gn);gn.connect(master);o.start(tt);o.stop(tt+d+.02);}catch(e){}}
+const sfx={up:()=>blip(920,.06,'sine',.35),down:()=>blip(560,.07,'sine',.35),
+ arb:()=>{blip(740,.09,'triangle',.4);blip(1108,.12,'triangle',.4,.09);},
+ ok:()=>{blip(660,.08,'sine',.3);blip(990,.1,'sine',.3,.08);}};
+const lastSfx={move:0,arb:0};
+
+/* ================= тосты / лента ================= */
+function toast(type,msg){const el=document.createElement('div');el.className='toast tt-'+type;
+ const ic=type==='ok'?'i-zap':type==='warn'?'i-alert':'i-activity';
+ el.innerHTML='<svg><use href="#'+ic+'"/></svg><span></span>';el.lastChild.textContent=msg;
+ D.toasts.appendChild(el);while(D.toasts.children.length>4)D.toasts.firstChild.remove();
+ setTimeout(()=>{el.classList.add('out');setTimeout(()=>el.remove(),320);},4200);}
+function addFeed(type,text){const li=document.createElement('li');li.className='fl t-'+type;
+ const tags={up:'Δ↑',down:'Δ↓',arb:t('tagArb'),info:t('tagInfo'),warn:t('tagNet')};
+ li.innerHTML='<span class="fl-time"></span><span class="fl-tag"></span><span class="fl-txt"></span>';
+ li.children[0].textContent=clockStr();li.children[1].textContent=tags[type];li.children[2].textContent=text;
+ D.feedList.prepend(li);while(D.feedList.children.length>24)D.feedList.lastChild.remove();}
+
+/* ================= построение UI ================= */
+const rowRefs={};
+function buildTable(){
+ COINS.forEach((c,i)=>{
+  const tr=document.createElement('tr');tr.tabIndex=0;tr.setAttribute('role','button');
+  tr.setAttribute('aria-label',t('openCoin',{name:c.name}));
+  tr.style.animationDelay=Math.min(i*16,560)+'ms';
+  tr.innerHTML=
+   '<td class="c-rank num">'+(i+1)+'</td>'+
+   '<td class="c-coin"><div class="coin-cell">'+iconHTML(c)+'<span><b class="cname">'+c.name+'</b><small class="csym">'+c.sym+'</small></span></div></td>'+
+   '<td class="c-price num">—</td>'+
+   '<td class="c-chg num"><span class="pill up">—</span></td>'+
+   '<td class="c-spark"><svg class="spark" viewBox="0 0 100 28" preserveAspectRatio="none"><path class="sa" fill-opacity=".13"/><path class="sl" fill="none" stroke-width="1.6"/></svg></td>'+
+   '<td class="c-vol num">—</td><td class="c-cap num">—</td>'+
+   '<td class="c-spread num"><span class="sp-cell"><span class="sp-val">—</span><span class="sp-bar"><i style="width:0%"></i></span></span></td>'+
+   '<td class="c-fav"><button class="fav" aria-label="'+t('favAdd',{sym:c.sym})+'"><svg><use href="#i-star"/></svg></button></td>';
+  const fav=tr.querySelector('.fav');
+  fav.addEventListener('click',e=>{e.stopPropagation();toggleFav(c.id);});
+  fav.addEventListener('animationend',()=>fav.classList.remove('pop'));
+  tr.addEventListener('click',()=>openDrawer(c.id));
+  tr.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openDrawer(c.id);}});
+  D.tbody.appendChild(tr);
+  rowRefs[c.id]={tr,rank:tr.children[0],price:tr.children[2],pill:tr.children[3].firstChild,
+   sl:tr.querySelector('.sl'),sa:tr.querySelector('.sa'),vol:tr.children[5],cap:tr.children[6],
+   spVal:tr.querySelector('.sp-val'),spBar:tr.querySelector('.sp-bar i'),spTd:tr.children[7],fav,
+   lastP:null,lastStr:'',par:0};
+  if(S.favs.has(c.id))fav.classList.add('on');
+ });
+}
+let tapeRefs=[];
+function buildTape(){
+ const html=COINS.map(c=>'<span class="ti" data-c="'+c.id+'"><b>'+c.sym+'</b><span class="tp">—</span><span class="tc up">—</span></span>').join('');
+ D.tapeTrack.innerHTML='<div class="tape-g">'+html+'</div><div class="tape-g">'+html+'</div>';
+ tapeRefs=[...D.tapeTrack.querySelectorAll('.ti')].map(el=>({id:el.dataset.c,p:el.querySelector('.tp'),c:el.querySelector('.tc')}));
+}
+const exRefs={};
+function buildExList(){
+ EXS.forEach(e=>{
+  const div=document.createElement('div');div.className='exrow';
+  div.innerHTML='<span class="ex-logo" style="background:'+e.color+'1e;border-color:'+e.color+'50;color:'+e.color+'">'+e.letter+'</span>'+
+   '<span class="ex-nm"><b>'+e.name+'</b><small class="ex-tick">'+t(e.heavy?'tickHeavy':'tickLight')+'</small></span>'+
+   '<span class="ex-pill p-wait">…</span>'+
+   '<span class="ex-metrics"><b class="ex-lat">—</b><small class="ex-cov">'+t('connecting')+'</small></span>'+
+   '<span class="ex-ago">—</span>';
+  D.exList.appendChild(div);
+  exRefs[e.id]={row:div,tick:div.querySelector('.ex-tick'),pill:div.querySelector('.ex-pill'),lat:div.querySelector('.ex-lat'),cov:div.querySelector('.ex-cov'),ago:div.querySelector('.ex-ago')};
+  const opt=document.createElement('option');opt.value=e.id;opt.textContent=e.name;D.srcSel.appendChild(opt);
+ });
+}
+function buildLangMenu(){
+ LANGS.forEach(lg=>{
+  const b=document.createElement('button');b.className='lang-item';b.setAttribute('role','option');
+  b.dataset.lang=lg.code;b.setAttribute('aria-selected','false');
+  b.innerHTML='<span class="li-flag">'+lg.flag+'</span><span class="li-names"><b>'+lg.native+'</b><small>'+lg.en+' · '+lg.code.toUpperCase()+'</small></span><svg class="li-check"><use href="#i-check"/></svg>';
+  b.addEventListener('click',()=>{applyLang(lg.code);closeLang();D.langBtn.focus();});
+  D.langMenu.appendChild(b);
+ });
+}
+function closeLang(){D.langWrap.classList.remove('open');D.langBtn.setAttribute('aria-expanded','false');}
+buildTable();buildTape();buildExList();buildLangMenu();
+D.intSel.value=String(S.interval);
+if(exById[S.src])D.srcSel.value=S.src;else S.src='consensus';
+[...D.curSeg.children].forEach(b=>b.classList.toggle('on',b.dataset.cur===S.cur));
+function syncSndBtn(){D.sndIco.setAttribute('href',S.sound?'#i-vol':'#i-mute');
+ D.sndBtn.classList.toggle('on',S.sound);D.sndBtn.setAttribute('aria-pressed',String(S.sound));
+ const lbl=t(S.sound?'soundOn':'soundOff');D.sndBtn.setAttribute('aria-label',lbl);D.sndBtn.title=lbl;}
+
+/* ================= язык ================= */
+function applyLang(code,silent){
+ if(!I18N[code])code='en';
+ L=code;save();
+ const html=document.documentElement;
+ html.lang=code;html.dir=code==='ar'?'rtl':'ltr';
+ document.title=t('docTitle');
+ const md=document.querySelector('meta[name="description"]');if(md)md.setAttribute('content',t('sub'));
+ NFC={};
+ document.querySelectorAll('[data-i18n]').forEach(el=>{el.textContent=t(el.dataset.i18n);});
+ document.querySelectorAll('[data-i18n-ph]').forEach(el=>{el.placeholder=t(el.dataset.i18nPh);el.setAttribute('aria-label',t(el.dataset.i18nPh));});
+ document.querySelectorAll('[data-i18n-title]').forEach(el=>{el.title=t(el.dataset.i18nTitle);});
+ document.querySelectorAll('[data-i18n-aria]').forEach(el=>{el.setAttribute('aria-label',t(el.dataset.i18nAria));});
+ D.langMenu.setAttribute('aria-label',t('langLabel'));
+ [...D.intSel.options].forEach(o=>{o.textContent=o.value+t('secShort');});
+ D.pauseLbl.textContent=t(paused?'resume':'pause');
+ syncSndBtn();
+ const lg=LANGS.find(x=>x.code===code);
+ D.langFlag.textContent=lg.flag;D.langCode.textContent=code.toUpperCase();
+ [...D.langMenu.querySelectorAll('.lang-item')].forEach(b=>{const on=b.dataset.lang===code;
+  b.classList.toggle('on',on);b.setAttribute('aria-selected',String(on));});
+ COINS.forEach(c=>{const r=rowRefs[c.id];
+  r.tr.setAttribute('aria-label',t('openCoin',{name:c.name}));
+  r.fav.setAttribute('aria-label',t('favAdd',{sym:c.sym}));
+  r.lastStr='';});
+ EXS.forEach(e=>{exRefs[e.id].tick.textContent=t(e.heavy?'tickHeavy':'tickLight');});
+ drLastP=null;
+ updateMode();renderAll();
+ if(!silent)toast('info',t('langSet',{lang:lg.native}));
+}
+
+/* ================= симуляция ================= */
+let lastTick=Date.now();
+function consensus(c){const arr=[];const now=Date.now();
+ for(const e of EXS){const s=c.px[e.id];if(s&&s.live&&now-s.t<45000)arr.push(s.p);}
+ if(!arr.length)return null;arr.sort((a,b)=>a-b);
+ return arr.length%2?arr[(arr.length-1)/2]:(arr[arr.length/2-1]+arr[arr.length/2])/2;}
+function simTick(now){
+ const dt=clamp((now-lastTick)/1000,.5,60);lastTick=now;
+ for(const c of COINS){
+  const step=gauss()*c.volK*Math.sqrt(dt/5)+(Math.random()<0.005?gauss()*0.004:0);
+  c.simMid*=1+step;
+  const live=consensus(c);
+  if(live){c.mid=live;c.simMid+=(live-c.simMid)*0.4;}else c.mid=c.simMid;
+  c.tickPct=c.mid/c.prevMid-1;c.prevMid=c.mid;
+  if(c.metaPrio==null||now-c.metaT>90000){c.metaPrio=null;c.chg=clamp(c.chg+c.tickPct*100*0.9,-45,45);}
+  if(c.volPrio==null||now-c.volT>90000){c.volPrio=null;c.vol24*=1+gauss()*0.01;}
+  c.cap=c.supply*c.mid;
+  c.hist.push({t:now,p:c.mid});
+  if(c.hist.length>460){const cut=c.hist.length-180,keep=[];
+   for(let i=0;i<c.hist.length;i++){if(i>=cut||i%2===0)keep.push(c.hist[i]);}c.hist=keep;}
+  for(const e of EXS){
+   if(!listed(c,e.id)){c.px[e.id]=null;continue;}
+   const s=c.px[e.id];if(s&&s.live&&now-s.t<45000)continue;
+   let b=c.bias[e.id];if(Math.random()<0.03)b*=1+gauss()*0.15;c.bias[e.id]=b;
+   c.px[e.id]={p:c.mid*(1+b+gauss()*c.spreadK*0.22),live:false,t:now};
+  }
+ }
+}
+function applyLive(ex,m,lat){
+ const now=Date.now();let cov=0;const prio=PRIO.indexOf(ex.id);
+ for(const c of COINS){
+  if(!listed(c,ex.id))continue;
+  const q=m[c.sym];
+  if(q&&isFinite(q.p)&&q.p>0){
+   cov++;c.px[ex.id]={p:q.p,live:true,t:now};
+   if(isFinite(q.chg)&&(c.metaPrio==null||prio<c.metaPrio)){c.chg=q.chg;c.metaPrio=prio;c.metaT=now;}
+   if(isFinite(q.vol)&&q.vol>0&&(c.volPrio==null||prio<c.volPrio)){c.vol24=q.vol;c.volPrio=prio;c.volT=now;}
+  }else if(c.px[ex.id]&&c.px[ex.id].live){c.px[ex.id].live=false;}
+ }
+ const was=ex.status;
+ ex.status='live';ex.lat=lat;ex.last=now;ex.cov=cov;ex.fails=0;
+ if(was!=='live')addFeed('info',t('fExConnected',{name:ex.name,n:cov,ms:lat}));
+}
+function failEx(ex){
+ const was=ex.status;ex.fails++;ex.status='sim';
+ ex.nextTry=Date.now()+Math.min(120000,15000*Math.pow(1.6,ex.fails));
+ if(was==='live')addFeed('warn',t('fExLost',{name:ex.name}));
+}
+function pollEx(ex){
+ if(ex.loading)return;ex.loading=true;const t0=performance.now();
+ ex.fn().then(m=>applyLive(ex,m,Math.round(performance.now()-t0)))
+  .catch(()=>failEx(ex))
+  .finally(()=>{ex.loading=false;updateMode();scheduleRender();});
+}
+let prevMode='connect';
+function updateMode(){
+ const liveN=EXS.filter(e=>e.status==='live').length;
+ const settled=EXS.every(e=>e.status!=='wait')&&!EXS.some(e=>e.loading);
+ const mode=liveN>0?'live':(settled?'demo':'connect');
+ D.modeBadge.className='mode m-'+mode;
+ D.modeTxt.textContent=mode==='live'?t('modeLive')+' · '+liveN+'/6':mode==='demo'?t('modeDemo'):t('modeConnect');
+ D.demoBanner.classList.toggle('hide',mode!=='demo');
+ if(mode!==prevMode){
+  if(mode==='live'){toast('ok',t('toastLive',{n:liveN}));addFeed('info',t('fLive',{n:liveN}));sfx.ok();}
+  if(mode==='demo'){if(prevMode==='live')toast('warn',t('toastDemo'));addFeed('warn',t('toastDemo'));}
+  prevMode=mode;
+ }
+}
+function retryAll(){EXS.forEach(e=>{e.nextTry=0;e.fails=Math.min(e.fails,2);pollEx(e);});
+ addFeed('info',t('fRetry'));updateMode();}
+
+/* ================= вычисления ================= */
+let opps=[],bestOpp=null,firstRender=true,prevArbSet=new Set();
+function displayP(c){if(S.src!=='consensus'){const s=c.px[S.src];if(s&&Date.now()-s.t<90000)return s.p;}return c.mid;}
+function compute(){
+ const ranked=[...COINS].sort((a,b)=>b.cap-a.cap);ranked.forEach((c,i)=>c.rank=i+1);
+ for(const c of COINS){
+  const qs=[];for(const e of EXS){const s=c.px[e.id];if(s)qs.push({e,p:s.p,live:s.live});}
+  if(qs.length>=2){qs.sort((a,b)=>a.p-b.p);c.minQ=qs[0];c.maxQ=qs[qs.length-1];
+   c.spread=(c.maxQ.p-c.minQ.p)/c.minQ.p*100;}
+  else{c.minQ=qs[0]||null;c.maxQ=null;c.spread=null;}
+ }
+ opps=COINS.filter(c=>c.spread!=null).sort((a,b)=>b.spread-a.spread);
+ bestOpp=opps[0]||null;
+}
+
+/* ================= рендер ================= */
+const state={q:'',chip:'all',sortKey:'rank',sortDir:1};
+function match(c){
+ if(state.q){const q=state.q;
+  if(!(c.sym.toLowerCase().includes(q)||c.name.toLowerCase().includes(q)||(c.ru&&c.ru.toLowerCase().includes(q))))return false;}
+ switch(state.chip){
+  case 'fav':return S.favs.has(c.id);
+  case 'up':return c.chg>0;
+  case 'down':return c.chg<0;
+  case 'arb':return c.spread!=null&&c.spread>=0.3;
+  default:return true;}
+}
+function cmp(a,b){
+ const k=state.sortKey;let va,vb;
+ switch(k){case 'rank':va=a.rank;vb=b.rank;break;case 'name':return state.sortDir*a.sym.localeCompare(b.sym);
+  case 'price':va=displayP(a);vb=displayP(b);break;case 'chg':va=a.chg;vb=b.chg;break;
+  case 'vol':va=a.vol24;vb=b.vol24;break;case 'cap':va=a.cap;vb=b.cap;break;
+  case 'spread':va=a.spread==null?-1:a.spread;vb=b.spread==null?-1:b.spread;break;default:va=a.rank;vb=b.rank;}
+ return state.sortDir*(va-vb);
+}
+let lastOrderKey='';
+function renderRows(){
+ const vis=COINS.filter(match).sort(cmp);
+ const orderKey=vis.map(c=>c.id).join(',');
+ if(orderKey!==lastOrderKey){vis.forEach(c=>D.tbody.appendChild(rowRefs[c.id].tr));lastOrderKey=orderKey;}
+ const visSet=new Set(vis.map(c=>c.id));
+ for(const c of COINS){
+  const r=rowRefs[c.id];r.tr.hidden=!visSet.has(c.id);if(!visSet.has(c.id))continue;
+  r.rank.textContent=c.rank;
+  const p=displayP(c),str=fmtMoney(p);
+  if(str!==r.lastStr){
+   r.price.textContent=str;
+   if(r.lastP!=null&&Math.abs(p-r.lastP)/r.lastP>1e-9){
+    const up=p>r.lastP;r.par^=1;
+    r.price.classList.remove('fu-a','fu-b','fd-a','fd-b');
+    r.price.classList.add((up?'fu-':'fd-')+(r.par?'a':'b'));
+   }
+   r.lastP=p;r.lastStr=str;
+  }
+  const chgStr=fmtPct(c.chg);
+  if(r.pill.textContent!==chgStr){r.pill.textContent=chgStr;r.pill.className='pill '+(c.chg>=0?'up':'down');}
+  const pts=c.hist.slice(-48);
+  if(pts.length>1){
+   let mn=Infinity,mx=-Infinity;for(const q of pts){if(q.p<mn)mn=q.p;if(q.p>mx)mx=q.p;}
+   const span=(mx-mn)||mx*0.01||1;
+   let d='';for(let i=0;i<pts.length;i++){const x=i/(pts.length-1)*100,y=3+(1-(pts[i].p-mn)/span)*22;d+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);}
+   const col=pts[pts.length-1].p>=pts[0].p?'#00e59b':'#ff3d67';
+   r.sl.setAttribute('d',d);r.sl.setAttribute('stroke',col);
+   r.sa.setAttribute('d',d+'L100 28L0 28Z');r.sa.setAttribute('fill',col);
+  }
+  r.vol.textContent=fmtCompact(c.vol24);r.cap.textContent=fmtCompact(c.cap);
+  if(c.spread==null){r.spVal.textContent='—';r.spVal.className='sp-val';r.spBar.style.width='0%';r.spTd.title=t('spreadNone');}
+  else{r.spVal.textContent=nf(2).format(c.spread)+'%';r.spVal.className='sp-val'+(c.spread>=0.5?' hot':'');
+   r.spBar.style.width=clamp(c.spread/1.5*100,2,100)+'%';
+   r.spTd.title=t('spreadMinMax',{min:fmtMoney(c.minQ.p),minEx:c.minQ.e.name,max:fmtMoney(c.maxQ.p),maxEx:c.maxQ.e.name});}
+ }
+ D.countLbl.textContent=t('shown',{n:vis.length,total:COINS.length});
+ D.empty.classList.toggle('hide',vis.length>0);
+}
+function renderTape(){
+ for(const q of tapeRefs){const c=coinById[q.id];if(!c)continue;
+  q.p.textContent=fmtMoney(displayP(c));
+  q.c.textContent=fmtPct(c.chg);q.c.className='tc '+(c.chg>=0?'up':'down');}
+}
+function renderStats(){
+ let cap=0,vol=0,sp=0,spN=0;
+ for(const c of COINS){cap+=c.cap;vol+=c.vol24;if(c.spread!=null){sp+=c.spread;spN++;}}
+ tw(D.stCap,cap,fmtCompact);tw(D.stVol,vol,fmtCompact);
+ tw(D.stDom,cap>0?BTC.cap/cap*100:0,v=>nf(1).format(v)+'%');
+ tw(D.stSpread,spN?sp/spN:0,v=>nf(2).format(v)+'%');
+ if(bestOpp){D.stBest.textContent=bestOpp.sym+' · '+bestOpp.minQ.e.name+(L==='ar'?' ← ':' → ')+bestOpp.maxQ.e.name;
+  D.stBestSub.textContent=nf(2).format(bestOpp.spread)+'% · '+fmtPct(bestOpp.spread-0.2);
+  D.bestCard.dataset.coin=bestOpp.id;}
+ else{D.stBest.textContent='—';D.stBestSub.textContent=t('searching');}
+}
+const arbEls={};
+function renderArb(){
+ const top=opps.slice(0,6);const keep=new Set(top.map(c=>c.id));
+ for(const id in arbEls){if(!keep.has(id)){arbEls[id].remove();delete arbEls[id];}}
+ if(!top.length){if(!D.arbList.querySelector('.arb-none')){const d=document.createElement('div');d.className='arb-none';d.textContent=t('arbWaiting');D.arbList.appendChild(d);}return;}
+ const none=D.arbList.querySelector('.arb-none');if(none)none.remove();
+ const arrow=L==='ar'?'←':'→';
+ for(const c of top){
+  let el=arbEls[c.id];
+  if(!el){el=document.createElement('button');el.className='arb-card';el.dataset.coin=c.id;
+   el.innerHTML='<span class="ac-icon">'+iconHTML(c,'small')+'</span>'+
+    '<span class="ac-mid"><b class="ac-sym">'+c.sym+'</b><span class="ac-route"></span></span>'+
+    '<span class="ac-right"><b class="ac-spread"></b><span class="ac-net"></span></span>';
+   el.addEventListener('click',()=>openDrawer(c.id));
+   arbEls[c.id]=el;
+   el._route=el.querySelector('.ac-route');el._sp=el.querySelector('.ac-spread');el._net=el.querySelector('.ac-net');
+  }
+  D.arbList.appendChild(el);
+  el._route.innerHTML='<i class="ex-dot" style="background:'+c.minQ.e.color+';color:'+c.minQ.e.color+'"></i>'+c.minQ.e.name+
+   '<span style="color:var(--txt3)">'+arrow+'</span><i class="ex-dot" style="background:'+c.maxQ.e.color+';color:'+c.maxQ.e.color+'"></i>'+c.maxQ.e.name;
+  el._sp.textContent=nf(2).format(c.spread)+'%';
+  const net=c.spread-0.2,per1000=net/100*1000;
+  if(net>0){el._net.className='ac-net up';el._net.textContent=fmtPct(net)+' · +'+fmtMoney(per1000)+' / $1000';}
+  else{el._net.className='ac-net down';el._net.textContent=t('belowFees',{x:fmtPct(net)});}
+ }
+}
+function renderExchanges(){
+ const now=Date.now();
+ for(const e of EXS){
+  const r=exRefs[e.id];
+  r.row.classList.toggle('dim',e.status!=='live');
+  if(e.status==='live'){r.pill.className='ex-pill p-live';r.pill.textContent=t('pillLive');
+   r.lat.textContent=e.lat+' '+t('ms');r.cov.textContent=t('pairs',{n:e.cov});r.ago.textContent=fmtAgo(now-e.last);}
+  else if(e.status==='sim'){r.pill.className='ex-pill p-sim';r.pill.textContent=t('pillSim');
+   r.lat.textContent='—';r.cov.textContent=t('simWord');r.ago.textContent='—';}
+  else{r.pill.className='ex-pill p-wait';r.pill.textContent='…';r.lat.textContent='—';r.cov.textContent=t('connecting');r.ago.textContent='—';}
+ }
+}
+function renderEvents(){
+ const now=Date.now();
+ const curArb=new Set();
+ for(const c of opps){if(c.spread-0.2>0.15)curArb.add(c.id);}
+ if(!firstRender){
+  let moved=null;
+  for(const c of COINS){if(Math.abs(c.tickPct)>0.004&&now-c.lastMoveFeed>45000){moved=c;break;}}
+  if(moved){moved.lastMoveFeed=now;
+   const up=moved.tickPct>0;
+   addFeed(up?'up':'down',t('fMove',{sym:moved.sym,pct:fmtPct(moved.tickPct*100),price:fmtMoney(moved.mid)}));
+   if(now-lastSfx.move>3000){lastSfx.move=now;up?sfx.up():sfx.down();}}
+  for(const id of curArb){if(!prevArbSet.has(id)){const c=coinById[id];
+   if(now-c.lastArbFeed>60000){c.lastArbFeed=now;
+    addFeed('arb',t('fArb',{sym:c.sym,buy:c.minQ.e.name,sell:c.maxQ.e.name,pct:nf(2).format(c.spread)+'%'}));
+    if(now-lastSfx.arb>5000){lastSfx.arb=now;sfx.arb();}}}}
+ }
+ prevArbSet=curArb;firstRender=false;
+}
+function renderAll(){
+ compute();renderRows();renderTape();renderStats();renderArb();renderExchanges();renderEvents();
+ if(openId)renderDrawer();
+ D.updInfo.textContent=paused?t('paused'):t('updAt',{time:clockStr(),n:S.interval});
+ D.srcLbl.textContent=S.src==='consensus'?t('consensus').toLowerCase():exById[S.src].name;
+}
+let renderQueued=false;
+function scheduleRender(){if(renderQueued)return;renderQueued=true;requestAnimationFrame(()=>{renderQueued=false;renderAll();});}
+
+/* ================= drawer ================= */
+let openId=null,drTf='7d',hoverX=null,lastFocusEl=null,drPar=0,drLastP=null,drExRefs=[];
+const chartCtx=D.drChart.getContext('2d');
+function rr(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+function fmtAxis(p){const v=p*(S.cur==='rub'?S.rate:1);return v>=1e6?fmtCompact(p):fmtMoney(p);}
+function locDate(ts,opts){try{return new Date(ts).toLocaleString(I18N[L].locale,opts);}catch(e){return new Date(ts).toLocaleString('en-US',opts);}}
+function drawChart(){
+ const c=coinById[openId];if(!c)return;
+ const cv=D.drChart,w=cv.clientWidth,h=cv.clientHeight;if(w<10||h<10)return;
+ const dpr=Math.min(2,window.devicePixelRatio||1);
+ if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);}
+ const x=chartCtx;x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,w,h);
+ const now=Date.now(),from=drTf==='24h'?now-864e5:now-7*864e5;
+ let pts=c.hist.filter(p=>p.t>=from);if(pts.length<2)pts=c.hist.slice(-2);if(pts.length<2)return;
+ const padL=8,padR=70,padT=14,padB=22;
+ let mn=Infinity,mx=-Infinity;for(const p of pts){if(p.p<mn)mn=p.p;if(p.p>mx)mx=p.p;}
+ const sp=(mx-mn)||mx*0.01||1;mn-=sp*.06;mx+=sp*.06;
+ const t0=pts[0].t,t1=Math.max(pts[pts.length-1].t,t0+1);
+ const X=tt=>padL+(tt-t0)/(t1-t0)*(w-padL-padR);
+ const Y=p=>padT+(1-(p-mn)/(mx-mn))*(h-padT-padB);
+ x.font='10px JetBrains Mono,monospace,sans-serif';x.textBaseline='middle';
+ for(let i=0;i<4;i++){const gy=padT+i*(h-padT-padB)/3;
+  x.strokeStyle='rgba(140,165,220,.1)';x.lineWidth=1;x.beginPath();x.moveTo(padL,gy);x.lineTo(w-padR,gy);x.stroke();
+  x.fillStyle='#5d6a8a';x.textAlign='left';x.fillText(fmtAxis(mx-i*(mx-mn)/3),w-padR+6,gy);}
+ x.beginPath();pts.forEach((p,i)=>{const px=X(p.t),py=Y(p.p);i?x.lineTo(px,py):x.moveTo(px,py);});
+ const lastX=X(pts[pts.length-1].t),lastY=Y(pts[pts.length-1].p);
+ x.lineTo(lastX,h-padB);x.lineTo(X(t0),h-padB);x.closePath();
+ const gr=x.createLinearGradient(0,0,0,h);gr.addColorStop(0,c.color+'59');gr.addColorStop(1,c.color+'00');
+ x.fillStyle=gr;x.fill();
+ x.beginPath();pts.forEach((p,i)=>{const px=X(p.t),py=Y(p.p);i?x.lineTo(px,py):x.moveTo(px,py);});
+ x.strokeStyle=c.color;x.lineWidth=2;x.shadowColor=c.color;x.shadowBlur=9;x.stroke();x.shadowBlur=0;
+ x.fillStyle=c.color+'44';x.beginPath();x.arc(lastX,lastY,6,0,7);x.fill();
+ x.fillStyle=c.color;x.beginPath();x.arc(lastX,lastY,3,0,7);x.fill();
+ x.fillStyle='#5d6a8a';x.textAlign='left';
+ x.fillText(locDate(t0,{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}),padL,h-9);
+ x.textAlign='right';x.fillText(t('now'),w-padR,h-9);
+ if(hoverX!=null){
+  const hx=clamp(hoverX,padL,w-padR);let best=pts[0],bd=Infinity;
+  for(const p of pts){const d=Math.abs(X(p.t)-hx);if(d<bd){bd=d;best=p;}}
+  const px=X(best.t),py=Y(best.p);
+  x.strokeStyle='rgba(238,242,255,.28)';x.setLineDash([4,4]);x.beginPath();x.moveTo(px,padT);x.lineTo(px,h-padB);x.stroke();x.setLineDash([]);
+  x.fillStyle='#eef2ff';x.beginPath();x.arc(px,py,3.4,0,7);x.fill();
+  const bw=158,bh=42;let bx=px+12;if(bx+bw>w-4)bx=px-bw-12;const by=clamp(py-bh-10,4,h-bh-4);
+  x.fillStyle='rgba(8,13,26,.95)';x.strokeStyle='rgba(140,165,220,.3)';rr(x,bx,by,bw,bh,8);x.fill();x.stroke();
+  x.fillStyle='#eef2ff';x.font='700 12px JetBrains Mono,monospace';x.textAlign='left';x.fillText(fmtMoney(best.p),bx+10,by+13);
+  x.fillStyle='#9aa7c7';x.font='10px JetBrains Mono,monospace,sans-serif';
+  x.fillText(locDate(best.t,{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}),bx+10,by+29);
+ }
+}
+function buildDrEx(c){
+ D.drEx.innerHTML='';drExRefs=[];
+ for(const e of EXS){
+  const div=document.createElement('div');const isL=listed(c,e.id);
+  div.className='dex'+(isL?'':' none');
+  div.innerHTML='<span class="dex-dot" style="background:'+e.color+';color:'+e.color+'"></span>'+
+   '<span class="dex-nm"><b>'+e.name+'</b><span class="dex-chips"></span></span>'+
+   '<span class="dex-bar"><i style="width:0%"></i></span>'+
+   '<span class="dex-right"><b class="dex-p">—</b><small class="dex-d">—</small></span>';
+  D.drEx.appendChild(div);
+  drExRefs.push({e,isL,row:div,chips:div.querySelector('.dex-chips'),bar:div.querySelector('.dex-bar i'),p:div.querySelector('.dex-p'),d:div.querySelector('.dex-d')});
+ }
+}
+function renderProfit(c){
+ const amt=Math.max(0,+D.amtInp.value||0);
+ if(!c.minQ||!c.maxQ||c.spread==null||amt<=0){
+  D.pcBuyEx.textContent='—';D.pcSellEx.textContent='—';D.pcBuy.textContent='—';D.pcSell.textContent='—';
+  D.pcGross.textContent='—';D.pcFees.textContent='—';D.pcNet.textContent='—';D.pcNet.className='';
+  D.pcNote.textContent=t('calcNeed');return;}
+ const buy=c.minQ.p,sell=c.maxQ.p,qty=amt/buy,gross=qty*sell-amt,fees=amt*0.001+qty*sell*0.001,net=gross-fees;
+ D.pcBuyEx.textContent=c.minQ.e.name;D.pcSellEx.textContent=c.maxQ.e.name;
+ D.pcBuy.textContent=fmtMoney(buy);D.pcSell.textContent=fmtMoney(sell);
+ D.pcGross.textContent='+'+fmtMoney(gross);D.pcFees.textContent='−'+fmtMoney(fees);
+ D.pcNet.textContent=(net>=0?'+':'−')+fmtMoney(Math.abs(net));
+ D.pcNet.className=net>=0?'up':'down';
+ D.pcNote.textContent=nf(4).format(qty)+' '+c.sym+' · '+t(net>=0?'calcOk':'calcBad');
+}
+function renderDrawer(){
+ const c=coinById[openId];if(!c)return;
+ const p=displayP(c),str=fmtMoney(p);
+ if(D.drPrice.textContent!==str){
+  D.drPrice.textContent=str;
+  if(drLastP!=null&&Math.abs(p-drLastP)/drLastP>1e-9){const up=p>drLastP;drPar^=1;
+   D.drPrice.classList.remove('fu-a','fu-b','fd-a','fd-b');D.drPrice.classList.add((up?'fu-':'fd-')+(drPar?'a':'b'));}
+  drLastP=p;}
+ D.drChg.textContent=fmtPct(c.chg)+' · '+t('th24');D.drChg.className='pill '+(c.chg>=0?'up':'down');
+ D.drRank.textContent='#'+c.rank;
+ D.drSrc.textContent=S.src==='consensus'?t('drSrcConsensus'):t('sourceIs',{name:exById[S.src].name});
+ D.drFav.classList.toggle('on',S.favs.has(c.id));
+ D.drFav.setAttribute('aria-label',t('favAdd',{sym:c.sym}));
+ if(c.spread==null){D.drSpread.textContent='—';D.drSpreadSub.textContent=t('spreadNone');}
+ else{D.drSpread.textContent=nf(2).format(c.spread)+'%';
+  D.drSpreadSub.textContent=t('spreadMinMax',{min:fmtMoney(c.minQ.p),minEx:c.minQ.e.name,max:fmtMoney(c.maxQ.p),maxEx:c.maxQ.e.name});}
+ const now=Date.now();
+ const quotes=drExRefs.filter(r=>r.isL&&c.px[r.e.id]).map(r=>({r,s:c.px[r.e.id]})).sort((a,b)=>a.s.p-b.s.p);
+ const mn=quotes.length?quotes[0].s.p:0,mx=quotes.length?quotes[quotes.length-1].s.p:1,span=(mx-mn)||1;
+ for(const r of drExRefs){
+  const s=c.px[r.e.id];
+  if(!r.isL||!s){r.chips.innerHTML='<span class="dex-chip none">'+t('noPair')+'</span>';r.p.textContent='—';r.d.textContent='';r.bar.style.width='0%';continue;}
+  const fresh=s.live&&now-s.t<45000;
+  let chips='<span class="dex-chip '+(fresh?'live':'sim')+'">'+(fresh?t('pillLive'):t('pillSim'))+'</span>';
+  if(c.maxQ&&quotes.length>1){
+   if(r.e.id===c.minQ.e.id)chips+='<span class="dex-chip buy">'+t('bestBuy')+'</span>';
+   if(r.e.id===c.maxQ.e.id)chips+='<span class="dex-chip sell">'+t('bestSell')+'</span>';}
+  r.chips.innerHTML=chips;
+  r.p.textContent=fmtMoney(s.p);
+  r.d.textContent=quotes.length>1?t('toMin',{x:nf(3).format((s.p-mn)/mn*100)}):t('onlyOne');
+  r.bar.style.width=(quotes.length>1?clamp((s.p-mn)/span*100,3,100):100)+'%';
+ }
+ const order=quotes.map(q=>q.r.e.id);
+ drExRefs.filter(r=>!order.includes(r.e.id)).forEach(r=>D.drEx.appendChild(r.row));
+ order.forEach(id=>{const r=drExRefs.find(x=>x.e.id===id);D.drEx.appendChild(r.row);});
+ renderProfit(c);drawChart();
+}
+function openDrawer(id){
+ const c=coinById[id];if(!c)return;
+ openId=id;drTf='7d';hoverX=null;drLastP=null;
+ [...D.drTf.children].forEach(b=>b.classList.toggle('on',b.dataset.tf==='7d'));
+ D.drIcon.innerHTML=iconHTML(c,'big');D.drName.textContent=c.name;
+ D.drSym.textContent=c.sym+(L==='ru'&&c.ru?' · '+c.ru:'');
+ buildDrEx(c);
+ lastFocusEl=document.activeElement;
+ D.drawer.classList.add('open');D.drawer.setAttribute('aria-hidden','false');
+ D.scrim.classList.add('open');document.body.classList.add('locked');
+ renderDrawer();D.drClose.focus();
+ setTimeout(drawChart,80);setTimeout(drawChart,420);
+}
+function closeDrawer(){
+ if(!openId)return;openId=null;
+ D.drawer.classList.remove('open');D.drawer.setAttribute('aria-hidden','true');
+ D.scrim.classList.remove('open');document.body.classList.remove('locked');
+ if(lastFocusEl&&lastFocusEl.focus)lastFocusEl.focus();
+}
+
+/* ================= избранное ================= */
+function toggleFav(id){
+ const on=!S.favs.has(id);on?S.favs.add(id):S.favs.delete(id);save();
+ const r=rowRefs[id];r.fav.classList.toggle('on',on);r.fav.classList.add('pop');
+ if(openId===id)D.drFav.classList.toggle('on',on);
+ if(state.chip==='fav')renderAll();
+}
+
+/* ================= CSV ================= */
+function exportCSV(){
+ const head=['#','SYM',t('thCoin'),t('thPrice')+' USD',t('th24')+' %',t('thVol')+' USD',t('thCap')+' USD',
+  ...EXS.map(e=>e.name+' USD'),'MIN USD','MAX USD',t('thSpread')+' %'];
+ const lines=[head.join(';')];
+ const px=p=>p==null?'':p.toFixed(Math.min(priceDec(p),10));
+ [...COINS].sort((a,b)=>a.rank-b.rank).forEach(c=>{
+  lines.push([c.rank,c.sym,'"'+c.name+'"',px(c.mid),c.chg.toFixed(2),Math.round(c.vol24),Math.round(c.cap),
+   ...EXS.map(e=>c.px[e.id]?px(c.px[e.id].p):''),
+   c.minQ?px(c.minQ.p):'',c.maxQ?px(c.maxQ.p):'',c.spread==null?'':c.spread.toFixed(3)].join(';'));
+ });
+ const blob=new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'});
+ const a=document.createElement('a');const d=new Date();
+ a.href=URL.createObjectURL(blob);
+ a.download='cryptopulse_top50_'+d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'_'+String(d.getHours()).padStart(2,'0')+String(d.getMinutes()).padStart(2,'0')+'.csv';
+ document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+ toast('ok',t('toastCsv'));
+}
+
+/* ================= цикл ================= */
+let cycleTimer=null,cycleN=0,nextAt=0,paused=false;
+function startCycle(){stopCycle();nextAt=Date.now()+S.interval*1000;cycleTimer=setInterval(doCycle,S.interval*1000);}
+function stopCycle(){if(cycleTimer){clearInterval(cycleTimer);cycleTimer=null;}}
+function doCycle(){
+ nextAt=Date.now()+S.interval*1000;cycleN++;
+ const now=Date.now();simTick(now);
+ const heavyEvery=Math.max(2,Math.round(30/S.interval));
+ for(const e of EXS){
+  if(e.status==='live'){if(!e.heavy||cycleN%heavyEvery===0)pollEx(e);}
+  else if(now>=e.nextTry)pollEx(e);
+ }
+ renderAll();
+}
+
+/* ================= обработчики ================= */
+D.langBtn.addEventListener('click',()=>{const open=!D.langWrap.classList.contains('open');
+ D.langWrap.classList.toggle('open',open);D.langBtn.setAttribute('aria-expanded',String(open));});
+document.addEventListener('click',e=>{if(!e.target.closest('#langWrap'))closeLang();});
+D.searchInp.addEventListener('input',()=>{state.q=D.searchInp.value.trim().toLowerCase();
+ D.searchClr.classList.toggle('hide',!state.q);renderAll();});
+D.searchClr.addEventListener('click',()=>{D.searchInp.value='';state.q='';D.searchClr.classList.add('hide');renderAll();D.searchInp.focus();});
+D.chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;
+ state.chip=b.dataset.f;[...D.chips.children].forEach(x=>x.classList.toggle('on',x===b));renderAll();});
+document.querySelectorAll('th.sortable').forEach(th=>{
+ th.addEventListener('click',()=>{
+  const k=th.dataset.sort;
+  if(state.sortKey===k)state.sortDir*=-1;
+  else{state.sortKey=k;state.sortDir=(k==='rank'||k==='name')?1:-1;}
+  document.querySelectorAll('th.sortable').forEach(x=>x.classList.remove('asc','desc'));
+  th.classList.add(state.sortDir===1?'asc':'desc');renderAll();
+ });});
+D.intSel.addEventListener('change',()=>{S.interval=+D.intSel.value;save();if(!paused)startCycle();
+ addFeed('info',t('fInterval',{n:S.interval}));renderAll();});
+D.srcSel.addEventListener('change',()=>{S.src=D.srcSel.value;save();renderAll();});
+D.curSeg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ S.cur=b.dataset.cur;save();[...D.curSeg.children].forEach(x=>x.classList.toggle('on',x===b));
+ COINS.forEach(c=>{rowRefs[c.id].lastStr='';});drLastP=null;renderAll();});
+D.pauseBtn.addEventListener('click',()=>{
+ paused=!paused;
+ D.pauseIco.setAttribute('href',paused?'#i-play':'#i-pause');
+ D.pauseLbl.textContent=t(paused?'resume':'pause');
+ D.pauseBtn.classList.toggle('warn-on',paused);
+ if(paused){stopCycle();addFeed('info',t('fPaused'));}
+ else{addFeed('info',t('fResumed'));startCycle();doCycle();}
+ renderAll();});
+D.refreshBtn.addEventListener('click',()=>{D.refreshBtn.classList.add('spin');
+ setTimeout(()=>D.refreshBtn.classList.remove('spin'),700);doCycle();});
+D.csvBtn.addEventListener('click',exportCSV);
+D.sndBtn.addEventListener('click',()=>{S.sound=!S.sound;save();syncSndBtn();
+ toast(S.sound?'ok':'info',t(S.sound?'toastSoundOn':'toastSoundOff'));
+ if(S.sound)sfx.ok();});
+D.retryBtn.addEventListener('click',retryAll);
+D.exRetry.addEventListener('click',retryAll);
+D.emptyReset.addEventListener('click',()=>{state.q='';state.chip='all';D.searchInp.value='';D.searchClr.classList.add('hide');
+ [...D.chips.children].forEach(x=>x.classList.toggle('on',x.dataset.f==='all'));renderAll();});
+D.bestCard.addEventListener('click',()=>{if(D.bestCard.dataset.coin)openDrawer(D.bestCard.dataset.coin);});
+D.drClose.addEventListener('click',closeDrawer);
+D.scrim.addEventListener('click',closeDrawer);
+D.drFav.addEventListener('click',()=>{if(openId)toggleFav(openId);});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){
+ if(D.langWrap.classList.contains('open')){closeLang();D.langBtn.focus();}
+ else closeDrawer();}});
+D.amtInp.addEventListener('input',()=>{if(openId)renderProfit(coinById[openId]);});
+D.drTf.addEventListener('click',e=>{const b=e.target.closest('.tf');if(!b)return;
+ drTf=b.dataset.tf;[...D.drTf.children].forEach(x=>x.classList.toggle('on',x===b));drawChart();});
+D.drChart.addEventListener('pointermove',e=>{hoverX=e.offsetX;drawChart();});
+D.drChart.addEventListener('pointerleave',()=>{hoverX=null;drawChart();});
+let resizeRaf=null;
+window.addEventListener('resize',()=>{if(resizeRaf)return;resizeRaf=requestAnimationFrame(()=>{resizeRaf=null;if(openId)drawChart();});});
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden)stopCycle();
+ else if(!paused){startCycle();doCycle();}});
+document.addEventListener('pointerdown',()=>{if(S.sound)ac();},{once:true});
+let scrollRaf=null;
+window.addEventListener('scroll',()=>{if(scrollRaf)return;
+ scrollRaf=requestAnimationFrame(()=>{scrollRaf=null;document.documentElement.style.setProperty('--sy',String(window.scrollY));});},{passive:true});
+if('IntersectionObserver' in window){
+ const ro=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');ro.unobserve(x.target);}}),{threshold:.08});
+ document.querySelectorAll('.reveal').forEach(el=>ro.observe(el));
+ const links=[...document.querySelectorAll('.nl')];
+ const no=new IntersectionObserver(es=>es.forEach(x=>{
+  if(x.isIntersecting){links.forEach(l=>l.classList.toggle('active',l.getAttribute('href')==='#'+x.target.id));}
+ }),{rootMargin:'-40% 0px -55% 0px'});
+ ['market','arbitrage','exchanges','feed'].forEach(id=>{const el=$(id);if(el)no.observe(el);});
+}else document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));
+let lastRateTry=0;
+setInterval(()=>{
+ const now=Date.now();
+ if(paused){D.ringTxt.textContent='—';D.ringFg.style.strokeDashoffset='50.27';}
+ else{const rem=clamp(nextAt-now,0,S.interval*1000);
+  D.ringTxt.textContent=Math.ceil(rem/1000)+t('secShort');
+  D.ringFg.style.strokeDashoffset=String(50.27*(1-rem/(S.interval*1000)));}
+ for(const e of EXS){if(e.status==='live')exRefs[e.id].ago.textContent=fmtAgo(now-e.last);}
+ if(now-lastRateTry>18e5){lastRateTry=now;
+  fetchJSON('https://api.frankfurter.dev/v1/latest?base=USD&symbols=RUB',6000)
+   .then(j=>{const r=j&&j.rates&&j.rates.RUB;if(isFinite(r)&&r>10){S.rate=r;scheduleRender();}}).catch(()=>{});}
+},250);
+
+/* ================= старт ================= */
+applyLang(L,true);
+addFeed('info',t('fStarted'));
+addFeed('info',t('fConnecting'));
+renderAll();updateMode();
+startCycle();doCycle();
+lastRateTry=Date.now();
+fetchJSON('https://api.frankfurter.dev/v1/latest?base=USD&symbols=RUB',6000)
+ .then(j=>{const r=j&&j.rates&&j.rates.RUB;if(isFinite(r)&&r>10){S.rate=r;scheduleRender();}}).catch(()=>{});
+</script>
+</body>
+</html>
